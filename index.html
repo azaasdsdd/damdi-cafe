@@ -97,6 +97,61 @@
         button:hover {
             background: #674936;
         }
+
+        /* Категориялар */
+
+        .categories {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            margin-top: 25px;
+            border-bottom: 1px solid #DED3C5;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category {
+            background: none;
+            color: #927D69;
+            border-radius: 0;
+            padding: 12px 0;
+            white-space: nowrap;
+            font-size: 15px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .category:hover {
+            background: none;
+            color: #39291F;
+        }
+
+        .category.active {
+            color: #39291F;
+            border-bottom: 3px solid #493528;
+            font-weight: bold;
+        }
+
+        /* Танымал комболар */
+
+        .popular {
+            margin-top: 30px;
+        }
+
+        .popular h2 {
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .combo-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+            object-fit: cover;
+        }
     </style>
 </head>
 
@@ -133,6 +188,44 @@
             </button>
         </div>
 
+        <!-- Категориялар -->
+
+        <div class="categories">
+
+            <button class="category active"
+                    onclick="selectCategory(this)">
+                Комбо
+            </button>
+
+            <button class="category"
+                    onclick="selectCategory(this)">
+                Бургерлер
+            </button>
+
+            <button class="category"
+                    onclick="selectCategory(this)">
+                Сусындар
+            </button>
+
+            <button class="category"
+                    onclick="selectCategory(this)">
+                Қосымша
+            </button>
+
+        </div>
+
+        <!-- Танымал комболар -->
+
+        <section class="popular">
+
+            <h2>Танымал комболар</h2>
+
+            <img src="./combo.jpg"
+                 alt="Dәмді Cafe комбо"
+                 class="combo-image">
+
+        </section>
+
     </div>
 
     <script>
@@ -144,6 +237,14 @@
             } else {
                 alert("Сіз іздедіңіз: " + value);
             }
+        }
+
+        function selectCategory(button) {
+            document.querySelectorAll(".category").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
         }
     </script>
 
