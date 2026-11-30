@@ -7,488 +7,589 @@
  
 <style>
 * {
-   box-sizing: border-box;
+ box-sizing: border-box;
 }
  
 body {
-   margin: 0;
-   background: #F5F0E8;
-   font-family: Arial, sans-serif;
-   color: #39291F;
+ margin: 0;
+ background: #F5F0E8;
+ color: #39291F;
+ font-family: Arial, sans-serif;
+ font-size: 17px;
+ line-height: 1.5;
 }
  
-.app {
-   width: 100%;
-   max-width: 600px;
-   margin: auto;
-   padding: 22px 18px 50px;
+.container {
+ width: min(100% - 32px, 1050px);
+ margin: auto;
 }
  
-.cafe-photo {
-   width: 100%;
-   height: 220px;
-   object-fit: cover;
-   border-radius: 18px;
-   display: block;
-   margin-bottom: 20px;
-}
- 
-h2 {
-   font-size: 27px;
-   margin: 12px 0;
-}
- 
-.address {
-   color: #927D69;
-   font-size: 15px;
-   line-height: 1.5;
-}
- 
-.map-button {
-   display: inline-block;
-   background: #493528;
-   color: white;
-   text-decoration: none;
-   padding: 14px 18px;
-   border-radius: 12px;
-   margin-top: 8px;
-   font-size: 15px;
+header {
+ padding: 28px 0 18px;
+ text-align: center;
 }
  
 h1 {
-   font-size: 40px;
-   margin-top: 50px;
-   margin-bottom: 10px;
+ margin: 0 0 8px;
+ font-size: clamp(32px, 7vw, 46px);
 }
  
 .subtitle {
-   font-size: 17px;
-   color: #927D69;
+ margin: 0;
+ font-size: 17px;
+}
+ 
+.hero {
+ width: 100%;
+ height: 260px;
+ object-fit: cover;
+ border-radius: 18px;
+ display: block;
+ margin: 14px auto 18px;
+ background: #ded3c4;
+}
+ 
+.address {
+ text-align: center;
+ margin: 10px 0 16px;
+ font-size: 16px;
+}
+ 
+.map-link {
+ display: inline-block;
+ padding: 12px 22px;
+ border-radius: 10px;
+ background: #493528;
+ color: white;
+ text-decoration: none;
+ font-weight: bold;
+}
+ 
+.center {
+ text-align: center;
+}
+ 
+h2 {
+ font-size: 27px;
+ margin: 30px 0 14px;
 }
  
 .search {
-   display: flex;
-   background: white;
-   padding: 7px;
-   border-radius: 16px;
-   margin-top: 25px;
-   gap: 5px;
+ display: flex;
+ gap: 9px;
+ margin: 22px 0 16px;
 }
  
 .search input {
-   flex: 1;
-   min-width: 0;
-   border: none;
-   outline: none;
-   padding: 13px 10px;
-   font-size: 16px;
-   background: transparent;
-   color: #39291F;
+ min-width: 0;
+ flex: 1;
+ padding: 14px;
+ border: 1px solid #cbbba8;
+ border-radius: 10px;
+ background: #fffdf9;
+ font-size: 16px;
 }
  
-.search button {
-   background: #493528;
-   color: white;
-   border: none;
-   border-radius: 12px;
-   padding: 12px 15px;
-   font-size: 15px;
+.search button,
+.category {
+ border: 0;
+ border-radius: 10px;
+ padding: 13px 16px;
+ background: #493528;
+ color: white;
+ font-size: 15px;
+ font-weight: bold;
+ cursor: pointer;
 }
  
 .categories {
-   display: flex;
-   gap: 24px;
-   overflow-x: auto;
-   margin-top: 38px;
-   border-bottom: 1px solid #DED3C5;
-   scrollbar-width: none;
-}
- 
-.categories::-webkit-scrollbar {
-   display: none;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 9px;
+ margin-bottom: 22px;
 }
  
 .category {
-   background: none;
-   color: #927D69;
-   border: none;
-   border-radius: 0;
-   padding: 13px 0;
-   white-space: nowrap;
-   font-size: 17px;
-   border-bottom: 3px solid transparent;
+ background: #e4d8c9;
+ color: #39291F;
 }
  
 .category.active {
-   color: #39291F;
-   border-bottom: 3px solid #493528;
-   font-weight: bold;
-}
- 
-.menu-section {
-   margin-top: 32px;
-}
- 
-.menu-section h2 {
-   font-size: 25px;
-   margin-bottom: 20px;
+ background: #493528;
+ color: white;
 }
  
 .products {
-   display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
-   gap: 15px;
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+ gap: 18px;
+ padding-bottom: 35px;
 }
  
-.product {
-   background: white;
-   border-radius: 17px;
-   overflow: hidden;
-   box-shadow: 0 3px 12px rgba(57,41,31,0.06);
+.card {
+ overflow: hidden;
+ border-radius: 16px;
+ background: #fffdf9;
+ box-shadow: 0 3px 12px rgba(57,41,31,.08);
 }
  
-.product img {
+.card img {
+ width: 100%;
+ height: 175px;
+ object-fit: cover;
+ display: block;
+ background: #e7dfd5;
+}
+ 
+.card-content {
+ padding: 15px;
+}
+ 
+.card h3 {
+ margin: 0 0 6px;
+ font-size: 20px;
+}
+ 
+.description {
+ margin: 0 0 10px;
+ color: #6c5a4e;
+ font-size: 15px;
+}
+ 
+.price {
+ font-size: 19px;
+ font-weight: bold;
+}
+ 
+.empty {
+ grid-column: 1 / -1;
+ text-align: center;
+ padding: 24px;
+}
+ 
+footer {
+ padding: 22px 0 32px;
+ text-align: center;
+ color: #6c5a4e;
+}
+ 
+@media (max-width: 480px) {
+ body {
+   font-size: 16px;
+ }
+ 
+ .hero {
+   height: 210px;
+ }
+ 
+ .search {
+   flex-direction: column;
+ }
+ 
+ .search button {
    width: 100%;
-   height: 155px;
-   object-fit: cover;
-   display: block;
-   background: #E9DFD2;
-}
+ }
  
-.product-info {
-   padding: 13px;
-}
+ .products {
+   grid-template-columns: 1fr 1fr;
+   gap: 12px;
+ }
  
-.product-name {
-   font-size: 18px;
-   font-weight: bold;
-   margin-bottom: 8px;
-}
+ .card img {
+   height: 135px;
+ }
  
-.product-description {
-   font-size: 14px;
-   color: #927D69;
-   line-height: 1.5;
-   min-height: 42px;
-}
+ .card-content {
+   padding: 11px;
+ }
  
-.product-price {
-   font-size: 19px;
-   font-weight: bold;
-   margin-top: 12px;
-}
- 
-.no-results {
-   grid-column: 1 / -1;
-   text-align: center;
-   padding: 30px 10px;
-   color: #927D69;
+ .card h3 {
    font-size: 17px;
+ }
+ 
+ .description {
+   font-size: 13px;
+ }
+ 
+ .price {
+   font-size: 17px;
+ }
 }
  
-@media (max-width: 380px) {
-   .app {
-       padding: 18px 14px 40px;
-   }
- 
-   .product img {
-       height: 125px;
-   }
- 
-   .product-name {
-       font-size: 16px;
-   }
- 
-   .product-description {
-       font-size: 13px;
-   }
- 
-   .categories {
-       gap: 20px;
-   }
+@media (max-width: 340px) {
+ .products {
+   grid-template-columns: 1fr;
+ }
 }
 </style>
 </head>
  
 <body>
  
-<div class="app">
+<main class="container">
  
-   <img
-       src="./photo_5188380868383284298_y.jpg"
-       alt="Дәмді Cafe"
-       class="cafe-photo"
-   >
+<header>
+ <h1>Дәмді Cafe</h1>
+ <p class="subtitle">Дәмді тағам — жақсы көңіл-күй!</p>
+</header>
  
-   <h2>Дәмді Cafe</h2>
+<img
+ class="hero"
+ src="./photo_5188380868383284298_y.jpg"
+ alt="Дәмді Cafe"
+ onerror="this.style.display='none'"
+>
  
-   <p class="address">
-       📍 Астана, Мәңгілік Ел даңғылы, С1
-   </p>
+<p class="address">
+ 📍 Астана қаласы, Мәңгілік Ел даңғылы, С1
+</p>
  
-   <a class="map-button"
-      href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953"
-      target="_blank">
-       2GIS арқылы мекенжайды көру →
-   </a>
- 
-   <h1>Іздеу</h1>
- 
-   <p class="subtitle">
-       Өзіңізге керекті тағамды табыңыз
-   </p>
- 
-   <div class="search">
-       <input
-           type="search"
-           id="searchInput"
-           placeholder="Тағам іздеу..."
-       >
- 
-       <button onclick="searchFood()">
-           Іздеу →
-       </button>
-   </div>
- 
-   <!-- Категориялар -->
- 
-   <div class="categories">
- 
-       <button class="category active"
-           onclick="selectCategory('Комбо', this)">
-           Комбо
-       </button>
- 
-       <button class="category"
-           onclick="selectCategory('Бургерлер', this)">
-           Бургерлер
-       </button>
- 
-       <button class="category"
-           onclick="selectCategory('Сусындар', this)">
-           Сусындар
-       </button>
- 
-       <button class="category"
-           onclick="selectCategory('Қосымша', this)">
-           Қосымша
-       </button>
- 
-   </div>
- 
-   <!-- Өнімдер -->
- 
-   <section class="menu-section">
- 
-       <h2 id="sectionTitle">Танымал комболар</h2>
- 
-       <div class="products" id="products"></div>
- 
-   </section>
- 
+<div class="center">
+ <a
+   class="map-link"
+   href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953"
+   target="_blank"
+   rel="noopener"
+ >
+   2GIS арқылы ашу
+ </a>
 </div>
+ 
+<h2>Біздің мәзір</h2>
+ 
+<div class="search">
+ <input
+   id="searchInput"
+   type="search"
+   placeholder="Тағам атауын іздеу..."
+ >
+ <button id="searchButton" type="button">Іздеу</button>
+</div>
+ 
+<div class="categories">
+ <button class="category active" data-category="Барлығы">Барлығы</button>
+ <button class="category" data-category="Комбо">Комбо</button>
+ <button class="category" data-category="Бургерлер">Бургерлер</button>
+ <button class="category" data-category="Сусындар">Сусындар</button>
+ <button class="category" data-category="Қосымша">Қосымша</button>
+</div>
+ 
+<section class="products" id="products"></section>
+ 
+<footer>
+ © 2026 Дәмді Cafe
+</footer>
+ 
+</main>
  
 <script>
  
-// Өнімдер тізімі
+const products = [
  
-const foods = [
+ // БУРГЕРЛЕР
  
-   {
-       name: "Чизбургер комбо",
-       category: "Комбо",
-       description: "Бургер, картоп фри және сусын",
-       price: 2500,
-       image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"
-   },
+ {
+   name: "Чизбургер",
+   category: "Бургерлер",
+   description: "Сиыр еті, ірімшік, қызанақ және арнайы тұздық",
+   price: "1 500 ₸",
+   image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+ },
  
-   {
-       name: "Дабл комбо",
-       category: "Комбо",
-       description: "Дабл бургер, фри және Coca-Cola",
-       price: 3200,
-       image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
-   },
+ {
+   name: "Double Burger",
+   category: "Бургерлер",
+   description: "Екі сиыр етінен жасалған котлет, ірімшік және тұздық",
+   price: "2 000 ₸",
+   image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"
+ },
  
-   {
-       name: "Чизбургер",
-       category: "Бургерлер",
-       description: "Ет, ірімшік, көкөніс және соус",
-       price: 1500,
-       image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
-   },
+ {
+   name: "Chicken Burger",
+   category: "Бургерлер",
+   description: "Қытырлақ тауық еті, салат және арнайы тұздық",
+   price: "1 600 ₸",
+   image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700"
+ },
  
-   {
-       name: "Дабл бургер",
-       category: "Бургерлер",
-       description: "Екі ет, ірімшік және арнайы соус",
-       price: 2000,
-       image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"
-   },
+ {
+   name: "Double Cheeseburger",
+   category: "Бургерлер",
+   description: "Екі котлет, қос ірімшік және көкөністер",
+   price: "2 200 ₸",
+   image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700"
+ },
  
-   {
-       name: "Coca-Cola",
-       category: "Сусындар",
-       description: "Салқын газдалған сусын",
-       price: 500,
-       image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700"
-   },
+ {
+   name: "BBQ Burger",
+   category: "Бургерлер",
+   description: "Сиыр еті, BBQ тұздығы және ірімшік",
+   price: "2 000 ₸",
+   image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"
+ },
  
-   {
-       name: "Fanta",
-       category: "Сусындар",
-       description: "Апельсин дәмі",
-       price: 500,
-       image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=700"
-   },
+ {
+   name: "Spicy Burger",
+   category: "Бургерлер",
+   description: "Ащы тұздық, ет котлеті және көкөністер",
+   price: "1 800 ₸",
+   image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700"
+ },
  
-   {
-       name: "Картоп фри",
-       category: "Қосымша",
-       description: "Қытырлақ картоп фри",
-       price: 700,
-       image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"
-   },
+ {
+   name: "Mushroom Burger",
+   category: "Бургерлер",
+   description: "Саңырауқұлақ, ірімшік және сиыр еті",
+   price: "2 100 ₸",
+   image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"
+ },
  
-   {
-       name: "Наггетс",
-       category: "Қосымша",
-       description: "Тауық етінен жасалған наггетс",
-       price: 1000,
-       image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=700"
-   }
+ {
+   name: "Fish Burger",
+   category: "Бургерлер",
+   description: "Балық филесі, салат және жеңіл тұздық",
+   price: "1 700 ₸",
+   image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+ },
+ 
+ {
+   name: "Big Burger",
+   category: "Бургерлер",
+   description: "Үлкен бургер, ет, ірімшік және көкөністер",
+   price: "2 500 ₸",
+   image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"
+ },
+ 
+ {
+   name: "Mini Burger",
+   category: "Бургерлер",
+   description: "Шағын әрі дәмді классикалық бургер",
+   price: "1 200 ₸",
+   image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+ },
+ 
+ // КОМБО
+ 
+ {
+   name: "Классик комбо",
+   category: "Комбо",
+   description: "Бургер, картоп фри және Coca-Cola",
+   price: "2 500 ₸",
+   image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700"
+ },
+ 
+ {
+   name: "Үлкен комбо",
+   category: "Комбо",
+   description: "Үлкен бургер, фри және сусын",
+   price: "3 200 ₸",
+   image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"
+ },
+ 
+ {
+   name: "Chicken Combo",
+   category: "Комбо",
+   description: "Chicken Burger, фри және сусын",
+   price: "2 700 ₸",
+   image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700"
+ },
+ 
+ {
+   name: "Family Combo",
+   category: "Комбо",
+   description: "Екі бургер, екі фри және екі сусын",
+   price: "5 500 ₸",
+   image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700"
+ },
+ 
+ {
+   name: "Mini Combo",
+   category: "Комбо",
+   description: "Mini Burger, фри және сусын",
+   price: "1 900 ₸",
+   image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+ },
+ 
+ // СУСЫНДАР
+ 
+ {
+   name: "Coca-Cola",
+   category: "Сусындар",
+   description: "Салқын газдалған сусын",
+   price: "500 ₸",
+   image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700"
+ },
+ 
+ {
+   name: "Fanta",
+   category: "Сусындар",
+   description: "Апельсин дәмі бар сусын",
+   price: "500 ₸",
+   image: "https://images.unsplash.com/photo-1624517452488-048692d8a9a3?w=700"
+ },
+ 
+ {
+   name: "Sprite",
+   category: "Сусындар",
+   description: "Лимон-лайм дәмі бар сусын",
+   price: "500 ₸",
+   image: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=700"
+ },
+ 
+ {
+   name: "Fuse Tea",
+   category: "Сусындар",
+   description: "Салқын жемісті шай",
+   price: "600 ₸",
+   image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"
+ },
+ 
+ {
+   name: "Milkshake",
+   category: "Сусындар",
+   description: "Тәтті әрі салқын сүт коктейлі",
+   price: "1 000 ₸",
+   image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"
+ },
+ 
+ // ҚОСЫМША
+ 
+ {
+   name: "Картоп фри",
+   category: "Қосымша",
+   description: "Қытырлақ картоп фри",
+   price: "700 ₸",
+   image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"
+ },
+ 
+ {
+   name: "Наггетс",
+   category: "Қосымша",
+   description: "Қытырлақ тауық наггетстері",
+   price: "1 000 ₸",
+   image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=700"
+ },
+ 
+ {
+   name: "Chicken Wings",
+   category: "Қосымша",
+   description: "Дәмді тауық қанаттары",
+   price: "1 500 ₸",
+   image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700"
+ },
+ 
+ {
+   name: "Onion Rings",
+   category: "Қосымша",
+   description: "Қытырлақ пияз сақиналары",
+   price: "800 ₸",
+   image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=700"
+ },
+ 
+ {
+   name: "Mozzarella Sticks",
+   category: "Қосымша",
+   description: "Қытырлақ ірімшік таяқшалары",
+   price: "1 200 ₸",
+   image: "https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=700"
+ }
  
 ];
  
-let currentCategory = "Комбо";
+let selectedCategory = "Барлығы";
  
-// Өнімдерді көрсету
+const productsContainer = document.getElementById("products");
+const searchInput = document.getElementById("searchInput");
  
-function showFoods(list) {
+function renderProducts() {
  
-   const container = document.getElementById("products");
+ const query = searchInput.value.trim().toLowerCase();
  
-   container.innerHTML = "";
+ const filtered = products.filter(product => {
  
-   if (list.length === 0) {
-       container.innerHTML =
-           '<div class="no-results">Тағам табылмады 😕</div>';
-       return;
-   }
+   const matchesCategory =
+     selectedCategory === "Барлығы" ||
+     product.category === selectedCategory;
  
-   list.forEach(food => {
+   const searchable = (
+     product.name + " " +
+     product.category + " " +
+     product.description
+   ).toLowerCase();
  
-       const card = document.createElement("div");
-       card.className = "product";
+   return matchesCategory && searchable.includes(query);
  
-       const img = document.createElement("img");
-       img.src = food.image;
-       img.alt = food.name;
+ });
  
-       img.onerror = function() {
-           this.alt = "Сурет жүктелмеді";
-           this.src = "https://placehold.co/600x400/F5F0E8/493528?text=D%C3%A4mdi+Cafe";
-       };
+ productsContainer.innerHTML = "";
  
-       const info = document.createElement("div");
-       info.className = "product-info";
+ if (filtered.length === 0) {
+   productsContainer.innerHTML =
+     '<p class="empty">Іздеу бойынша тағам табылмады.</p>';
+   return;
+ }
  
-       const name = document.createElement("div");
-       name.className = "product-name";
-       name.textContent = food.name;
+ filtered.forEach(product => {
  
-       const description = document.createElement("div");
-       description.className = "product-description";
-       description.textContent = food.description;
+   const card = document.createElement("article");
+   card.className = "card";
  
-       const price = document.createElement("div");
-       price.className = "product-price";
-       price.textContent = food.price.toLocaleString("kk-KZ") + " ₸";
+   const img = document.createElement("img");
+   img.src = product.image;
+   img.alt = product.name;
+   img.loading = "lazy";
  
-       info.append(name, description, price);
-       card.append(img, info);
-       container.appendChild(card);
+   img.onerror = function() {
+     this.onerror = null;
+     this.src =
+       "https://placehold.co/700x450/F5F0E8/493528?text=Damdi+Cafe";
+   };
  
-   });
+   const content = document.createElement("div");
+   content.className = "card-content";
  
+   const title = document.createElement("h3");
+   title.textContent = product.name;
+ 
+   const description = document.createElement("p");
+   description.className = "description";
+   description.textContent = product.description;
+ 
+   const price = document.createElement("div");
+   price.className = "price";
+   price.textContent = product.price;
+ 
+   content.append(title, description, price);
+   card.append(img, content);
+ 
+   productsContainer.append(card);
+ 
+ });
 }
  
-// Категория таңдау
+document.querySelectorAll(".category").forEach(button => {
  
-function selectCategory(category, button) {
+ button.addEventListener("click", () => {
  
-   currentCategory = category;
- 
-   document.querySelectorAll(".category").forEach(item => {
-       item.classList.remove("active");
-   });
+   document.querySelector(".category.active")
+     .classList.remove("active");
  
    button.classList.add("active");
  
-   document.getElementById("searchInput").value = "";
+   selectedCategory = button.dataset.category;
  
-   const titles = {
-       "Комбо": "Танымал комболар",
-       "Бургерлер": "Бургерлер",
-       "Сусындар": "Сусындар",
-       "Қосымша": "Қосымша тағамдар"
-   };
+   renderProducts();
  
-   document.getElementById("sectionTitle").textContent =
-       titles[category];
+ });
  
-   showFoods(
-       foods.filter(food => food.category === category)
-   );
+});
  
-}
+searchInput.addEventListener("input", renderProducts);
  
-// Іздеу
+document.getElementById("searchButton")
+ .addEventListener("click", renderProducts);
  
-function searchFood() {
- 
-   const value = document
-       .getElementById("searchInput")
-       .value
-       .trim()
-       .toLowerCase();
- 
-   if (value === "") {
-       alert("Тағам атауын жазыңыз!");
-       return;
-   }
- 
-   document.querySelectorAll(".category").forEach(item => {
-       item.classList.remove("active");
-   });
- 
-   document.getElementById("sectionTitle").textContent =
-       "Іздеу нәтижесі";
- 
-   const results = foods.filter(food =>
-       food.name.toLowerCase().includes(value) ||
-       food.description.toLowerCase().includes(value) ||
-       food.category.toLowerCase().includes(value)
-   );
- 
-   showFoods(results);
- 
-}
- 
-// Enter арқылы іздеу
- 
-document.getElementById("searchInput")
-   .addEventListener("keydown", function(event) {
-       if (event.key === "Enter") {
-           searchFood();
-       }
-   });
- 
-// Бастапқы бөлім
- 
-showFoods(
-   foods.filter(food => food.category === "Комбо")
-);
+renderProducts();
  
 </script>
  
