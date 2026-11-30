@@ -1,252 +1,69 @@
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dәмді Cafe</title>
+<img src="./photo_5188380868383284298_y.jpg"
+     alt="Дәмді Cafe"
+     class="cafe-photo">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<h2>Дәмді Cafe</h2>
 
-        body {
-            margin: 0;
-            background: #F5F0E8;
-            font-family: Arial, sans-serif;
-            color: #39291F;
-        }
+<p class="address">
+    📍 Астана, Мәңгілік Ел даңғылы, С1
+</p>
 
-        .app {
-            max-width: 600px;
-            margin: auto;
-            padding: 35px 22px;
-            min-height: 100vh;
-        }
+<a class="map-button"
+   href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953"
+   target="_blank">
+    2GIS арқылы мекенжайды көру →
+</a>
 
-        .cafe-photo {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 18px;
-            margin-bottom: 20px;
-            display: block;
-        }
+<h1>Іздеу</h1>
 
-        h2 {
-            font-size: 25px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
+<p class="subtitle">
+    Өзіңізге керекті тағамды табыңыз
+</p>
 
-        .address {
-            color: #927D69;
-            font-size: 14px;
-            margin-top: 10px;
-        }
+<div class="search">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Тағам іздеу..."
+        onkeydown="if(event.key === 'Enter') searchFood()">
 
-        .map-button {
-            display: inline-block;
-            background: #493528;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 12px;
-            margin-top: 5px;
-            font-size: 14px;
-        }
+    <button onclick="searchFood()">
+        Іздеу →
+    </button>
+</div>
 
-        h1 {
-            font-size: 38px;
-            margin-top: 70px;
-        }
+<!-- Категориялар -->
 
-        p {
-            color: #927D69;
-            font-size: 15px;
-        }
+<div class="categories">
 
-        .search {
-            display: flex;
-            background: white;
-            padding: 8px;
-            border-radius: 16px;
-            margin-top: 30px;
-        }
+    <button class="category active"
+            onclick="selectCategory('Комбо', this)">
+        Комбо
+    </button>
 
-        input {
-            flex: 1;
-            min-width: 0;
-            border: none;
-            outline: none;
-            padding: 12px;
-            font-size: 16px;
-            background: transparent;
-        }
+    <button class="category"
+            onclick="selectCategory('Бургерлер', this)">
+        Бургерлер
+    </button>
 
-        button {
-            background: #493528;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 12px 18px;
-            font-size: 14px;
-            cursor: pointer;
-        }
+    <button class="category"
+            onclick="selectCategory('Сусындар', this)">
+        Сусындар
+    </button>
 
-        button:hover {
-            background: #674936;
-        }
+    <button class="category"
+            onclick="selectCategory('Қосымша', this)">
+        Қосымша
+    </button>
 
-        /* Категориялар */
+</div>
 
-        .categories {
-            display: flex;
-            gap: 25px;
-            overflow-x: auto;
-            margin-top: 25px;
-            border-bottom: 1px solid #DED3C5;
-            scrollbar-width: none;
-        }
+<!-- Тағамдар -->
 
-        .categories::-webkit-scrollbar {
-            display: none;
-        }
+<section class="menu-section">
 
-        .category {
-            background: none;
-            color: #927D69;
-            border-radius: 0;
-            padding: 12px 0;
-            white-space: nowrap;
-            font-size: 15px;
-            border-bottom: 3px solid transparent;
-        }
+    <h2 id="sectionTitle">Танымал комболар</h2>
 
-        .category:hover {
-            background: none;
-            color: #39291F;
-        }
+    <div class="products" id="products"></div>
 
-        .category.active {
-            color: #39291F;
-            border-bottom: 3px solid #493528;
-            font-weight: bold;
-        }
-
-        /* Танымал комболар */
-
-        .popular {
-            margin-top: 30px;
-        }
-
-        .popular h2 {
-            font-size: 23px;
-            margin-bottom: 16px;
-        }
-
-        .combo-image {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 18px;
-            object-fit: cover;
-        }
-    </style>
-</head>
-
-<body>
-    <div class="app">
-
-        <img src="./photo_5188380868383284298_y.jpg"
-             alt="Dәмді Cafe"
-             class="cafe-photo">
-
-        <h2>Dәмді Cafe</h2>
-
-        <p class="address">
-            📍 Астана, Мәңгілік Ел даңғылы, С1
-        </p>
-
-        <a class="map-button"
-           href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953"
-           target="_blank">
-            2GIS арқылы мекенжайды көру →
-        </a>
-
-        <h1>Іздеу</h1>
-
-        <p>Өзіңізге керекті тағамды табыңыз</p>
-
-        <div class="search">
-            <input type="text"
-                   id="searchInput"
-                   placeholder="Тағам іздеу...">
-
-            <button onclick="searchFood()">
-                Іздеу →
-            </button>
-        </div>
-
-        <!-- Категориялар -->
-
-        <div class="categories">
-
-            <button class="category active"
-                    onclick="selectCategory(this)">
-                Комбо
-            </button>
-
-            <button class="category"
-                    onclick="selectCategory(this)">
-                Бургерлер
-            </button>
-
-            <button class="category"
-                    onclick="selectCategory(this)">
-                Сусындар
-            </button>
-
-            <button class="category"
-                    onclick="selectCategory(this)">
-                Қосымша
-            </button>
-
-        </div>
-
-        <!-- Танымал комболар -->
-
-        <section class="popular">
-
-            <h2>Танымал комболар</h2>
-
-            <img src="./combo.jpg"
-                 alt="Dәмді Cafe комбо"
-                 class="combo-image">
-
-        </section>
-
-    </div>
-
-    <script>
-        function searchFood() {
-            let value = document.getElementById("searchInput").value.trim();
-
-            if (value === "") {
-                alert("Тағам атауын жазыңыз!");
-            } else {
-                alert("Сіз іздедіңіз: " + value);
-            }
-        }
-
-        function selectCategory(button) {
-            document.querySelectorAll(".category").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-        }
-    </script>
-
-</body>
-</html>
+</section>
