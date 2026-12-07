@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Дәмді Cafe</title>
-
 <style>
 *{box-sizing:border-box}
 :root{
@@ -75,6 +74,7 @@ background:var(--input);color:var(--text)}
 .order-submit,.review-submit{width:100%;padding:14px;margin-top:12px;border:0;
 border-radius:9px;background:var(--button);color:white;font-size:16px;
 font-weight:bold;cursor:pointer}
+.order-submit:disabled{opacity:.6;cursor:wait}
 .close-cart{width:100%;margin-top:12px;padding:12px}
 .reviews-section{margin:25px 0 45px;padding:20px;background:var(--card);
 border-radius:16px;box-shadow:0 3px 12px var(--shadow)}
@@ -85,6 +85,7 @@ border-radius:16px;box-shadow:0 3px 12px var(--shadow)}
 .review-name{font-weight:bold;margin-bottom:3px}
 .review-text{color:var(--muted);overflow-wrap:anywhere}
 footer{padding:22px 0 90px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
 @media(max-width:480px){
 body{font-size:16px}.hero{height:210px}
 .search{flex-direction:column}.search button{width:100%}
@@ -143,7 +144,6 @@ target="_blank" rel="noopener">2GIS арқылы ашу</a>
 <h2 id="reviewsTitle">⭐ Клиенттердің пікірлері</h2>
 <div id="reviewsList"></div>
 <h3 id="reviewFormTitle">Пікір қалдыру</h3>
-
 <form id="reviewForm">
 <input class="review-input" id="reviewName" type="text"
 maxlength="40" placeholder="Атыңыз" required>
@@ -160,7 +160,7 @@ maxlength="500" placeholder="Пікіріңізді жазыңыз..." required>
 </form>
 </section>
 
-<footer id="footer">© 2026 Дәмді Cafe</footer>
+<footer id="footer">©️ 2026 Дәмді Cafe</footer>
 </main>
 
 <button class="cart-button" onclick="openCart()">
@@ -185,6 +185,8 @@ placeholder="+7 7XX XXX XX XX" required>
 <option value="pickup">Алып кету</option>
 <option value="delivery">Жеткізу</option>
 </select>
+<input class="order-input" id="deliveryAddress" type="text"
+placeholder="Жеткізу мекенжайы" hidden>
 <button class="order-submit" id="orderSubmit" type="submit">Тапсырыс беру</button>
 </form>
 <button class="close-cart" id="closeCartButton" onclick="closeCart()">Жабу</button>
@@ -192,6 +194,9 @@ placeholder="+7 7XX XXX XX XX" required>
 </div>
 
 <script>
+// API: ноутбуктегі Python сервері
+const API_URL = "http://127.0.0.1:8000";
+
 // ТІЛ ЖӘНЕ ТАҚЫРЫП
 let language=localStorage.getItem("damdiLanguage")||"kk";
 let darkMode=localStorage.getItem("damdiTheme")==="dark";
@@ -208,6 +213,7 @@ drink:"Сусындар",extra:"Қосымша",add:"Себетке қосу +",
 cart:"Себет",cartTitle:"🛒 Менің себетім",total:"Барлығы:",
 orderTitle:"Тапсырыс мәліметтері",name:"Атыңыз",
 phone:"+7 7XX XXX XX XX",pickup:"Алып кету",delivery:"Жеткізу",
+addressField:"Жеткізу мекенжайы",
 submit:"Тапсырыс беру",close:"Жабу",
 empty:"Іздеу бойынша тағам табылмады.",
 emptyCart:"Себетіңіз әзірше бос.",
@@ -216,7 +222,9 @@ reviews:"⭐ Клиенттердің пікірлері",reviewTitle:"Пікі�
 reviewName:"Атыңыз",reviewText:"Пікіріңізді жазыңыз...",
 reviewSubmit:"Пікір жіберу",orderEmpty:"Алдымен себетке тағам қосыңыз!",
 orderError:"Атыңыз бен телефон нөміріңізді енгізіңіз.",
+addressError:"Жеткізу мекенжайын енгізіңіз.",
 orderSuccess:"ТАПСЫРЫС ҚАБЫЛДАНДЫ!",
+orderFailed:"Тапсырыс жіберілмеді. Серверді тексеріңіз.",
 reviewSuccess:"Пікіріңіз осы құрылғыда сақталды!",
 languageButton:"🇷🇺 Русский"
 },
@@ -230,6 +238,7 @@ drink:"Напитки",extra:"Дополнительно",add:"Добавить 
 cart:"Корзина",cartTitle:"🛒 Моя корзина",total:"Итого:",
 orderTitle:"Данные заказа",name:"Ваше имя",
 phone:"+7 7XX XXX XX XX",pickup:"Самовывоз",delivery:"Доставка",
+addressField:"Адрес доставки",
 submit:"Оформить заказ",close:"Закрыть",
 empty:"По вашему запросу ничего не найдено.",
 emptyCart:"Ваша корзина пока пуста.",
@@ -238,133 +247,41 @@ reviews:"⭐ Отзывы клиентов",reviewTitle:"Оставить отз
 reviewName:"Ваше имя",reviewText:"Напишите ваш отзыв...",
 reviewSubmit:"Отправить отзыв",orderEmpty:"Сначала добавьте блюдо в корзину!",
 orderError:"Введите имя и номер телефона.",
+addressError:"Введите адрес доставки.",
 orderSuccess:"ЗАКАЗ ПРИНЯТ!",
+orderFailed:"Не удалось отправить заказ. Проверьте сервер.",
 reviewSuccess:"Ваш отзыв сохранён на этом устройстве!",
 languageButton:"🇰🇿 Қазақша"
 }
 };
 
-// МӘЗІР. СУРЕТТЕР ӘР ӨНІМГЕ ЖЕКЕ БЕРІЛГЕН.
-  
 const products=[
-{id:1,category:"burger",name:"Чизбургер",ru:"Чизбургер",
-description:"Сиыр еті, ірімшік, қызанақ және арнайы тұздық",
-descriptionRu:"Говядина, сыр, помидор и фирменный соус",price:1500,
-image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
-
-{id:2,category:"burger",name:"Double Burger",ru:"Двойной бургер",
-description:"Екі сиыр етінен жасалған котлет, ірімшік және тұздық",
-descriptionRu:"Две говяжьи котлеты, сыр и соус",price:2000,
-image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"},
-
-{id:3,category:"burger",name:"Chicken Burger",ru:"Чикен бургер",
-description:"Қытырлақ тауық еті, салат және арнайы тұздық",
-descriptionRu:"Хрустящая курица, салат и фирменный соус",price:1600,
-image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700"},
-
-{id:4,category:"burger",name:"Double Cheeseburger",ru:"Двойной чизбургер",
-description:"Екі котлет, қос ірімшік және көкөністер",
-descriptionRu:"Две котлеты, двойной сыр и овощи",price:2200,
-image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700"},
-
-{id:5,category:"burger",name:"BBQ Burger",ru:"BBQ бургер",
-description:"Сиыр еті, BBQ тұздығы және ірімшік",
-descriptionRu:"Говядина, соус BBQ и сыр",price:2000,
-image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700"},
-
-{id:6,category:"burger",name:"Spicy Burger",ru:"Острый бургер",
-description:"Ащы тұздық, ет котлеті және көкөністер",
-descriptionRu:"Острый соус, мясная котлета и овощи",price:1800,
-image:"https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=700"},
-
-{id:7,category:"burger",name:"Mushroom Burger",ru:"Грибной бургер",
-description:"Саңырауқұлақ, ірімшік және сиыр еті",
-descriptionRu:"Грибы, сыр и говядина",price:2100,
-image:"https://images.deliveryhero.io/image/talabat/MenuItems/burger222jpg639086529930611545.jpeg"},
-
-{id:8,category:"burger",name:"Fish Burger",ru:"Рыбный бургер",
-description:"Балық филесі, салат және жеңіл тұздық",
-descriptionRu:"Рыбное филе, салат и лёгкий соус",price:1700,
-image:"https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=700"},
-
-{id:9,category:"burger",name:"Big Burger",ru:"Большой бургер",
-description:"Үлкен бургер, ет, ірімшік және көкөністер",
-descriptionRu:"Большой бургер с мясом, сыром и овощами",price:2500,
-image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
-
-{id:10,category:"burger",name:"Mini Burger",ru:"Мини бургер",
-description:"Шағын әрі дәмді классикалық бургер",
-descriptionRu:"Небольшой классический бургер",price:1200,
-image:"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=700"},
-
-{id:11,category:"combo",name:"Классик комбо",ru:"Классик комбо",
-description:"Бургер, картоп фри және Coca-Cola",
-descriptionRu:"Бургер, картофель фри и Coca-Cola",price:2500,
-image:"https://images.bolt.eu/store/2026/2026-02-24/a000c08b-e06f-44a5-a77f-f5065d578ff5.png"},
-
-{id:12,category:"combo",name:"Үлкен комбо",ru:"Большое комбо",
-description:"Үлкен бургер, фри және сусын",
-descriptionRu:"Большой бургер, фри и напиток",price:3200,
-image:"https://www.mcdonalds.co.kr/upload/product/pcfile/1742426716721.png"},
-
-{id:13,category:"combo",name:"Chicken Combo",ru:"Чикен комбо",
-description:"Chicken Burger, фри және сусын",
-descriptionRu:"Чикен бургер, фри и напиток",price:2700,
-image:"https://tb-static.uber.com/prod/image-proc/processed_images/c4e6ba306207ce9da0add596b4ebe580/70aa2a4db7f990373ca9c376323e3dea.jpeg"},
-
-{id:14,category:"combo",name:"Family Combo",ru:"Семейное комбо",
-description:"Екі бургер, екі фри және екі сусын",
-descriptionRu:"Два бургера, две порции фри и два напитка",price:5500,
-image:"https://www.hungryjacks.com.au/Upload/HJ/Media/Menu/product/Main/HJD0176_Family_Bundle-Updates_Large_APP_800x600px_2.png"},
-
-{id:15,category:"combo",name:"Mini Combo",ru:"Мини комбо",
-description:"Mini Burger, фри және сусын",
-descriptionRu:"Мини бургер, фри и напиток",price:1900,
-image:"https://images.bolt.eu/store/2026/2026-02-24/a000c08b-e06f-44a5-a77f-f5065d578ff5.png"},
-
-{id:16,category:"drink",name:"Coca-Cola",ru:"Coca-Cola",
-description:"Салқын газдалған сусын",descriptionRu:"Холодный газированный напиток",
-price:500,image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700"},
-
-{id:17,category:"drink",name:"Fanta",ru:"Fanta",
-description:"Апельсин дәмі бар сусын",descriptionRu:"Напиток со вкусом апельсина",
-price:500,image:"https://pictures.grocerapps.com/original/grocerapp-fanta-orange-tin-5e6c9c0a1f47b.png"},
-
-{id:18,category:"drink",name:"Sprite",ru:"Sprite",
-description:"Лимон-лайм дәмі бар сусын",descriptionRu:"Напиток со вкусом лимона и лайма",
-price:500,image:"https://caribbeanbottlerstt.com/quoviz_storage/2024/01/Sprite.png"},
-
-{id:19,category:"drink",name:"Fuse Tea",ru:"Fuse Tea",
-description:"Салқын жемісті шай",descriptionRu:"Холодный фруктовый чай",
-price:600,image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"},
-
-{id:20,category:"drink",name:"Milkshake",ru:"Молочный коктейль",
-description:"Тәтті әрі салқын сүт коктейлі",
-descriptionRu:"Сладкий и холодный молочный коктейль",price:1000,
-image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"},
-
-{id:21,category:"extra",name:"Картоп фри",ru:"Картофель фри",
-description:"Қытырлақ картоп фри",descriptionRu:"Хрустящий картофель фри",
-price:700,image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"},
-
-{id:22,category:"extra",name:"Наггетс",ru:"Наггетсы",
-description:"Қытырлақ тауық наггетстері",descriptionRu:"Хрустящие куриные наггетсы",
-price:1000,image:"https://images.unsplash.com/photo-1562967916-eb82221dfb92?w=700"},
-
-{id:23,category:"extra",name:"Chicken Wings",ru:"Куриные крылышки",
-description:"Дәмді тауық қанаттары",descriptionRu:"Вкусные куриные крылышки",
-price:1500,image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700"},
-
-{id:24,category:"extra",name:"Onion Rings",ru:"Луковые кольца",
-description:"Қытырлақ пияз сақиналары",descriptionRu:"Хрустящие луковые кольца",
-price:800,image:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=700"},
-
-{id:25,category:"extra",name:"Mozzarella Sticks",ru:"Палочки моцареллы",
-description:"Қытырлақ ірімшік таяқшалары",
-descriptionRu:"Хрустящие сырные палочки",price:1200,
-image:"https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=700"}
+{id:1,category:"burger",name:"Чизбургер",ru:"Чизбургер",description:"Сиыр еті, ірімшік, қызанақ және арнайы тұздық",descriptionRu:"Говядина, сыр, помидор и фирменный соус",price:1500,image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
+{id:2,category:"burger",name:"Double Burger",ru:"Двойной бургер",description:"Екі сиыр етінен жасалған котлет, ірімшік және тұздық",descriptionRu:"Две говяжьи котлеты, сыр и соус",price:2000,image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"},
+{id:3,category:"burger",name:"Chicken Burger",ru:"Чикен бургер",description:"Қытырлақ тауық еті, салат және арнайы тұздық",descriptionRu:"Хрустящая курица, салат и фирменный соус",price:1600,image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700"},
+{id:4,category:"burger",name:"Double Cheeseburger",ru:"Двойной чизбургер",description:"Екі котлет, қос ірімшік және көкөністер",descriptionRu:"Две котлеты, двойной сыр и овощи",price:2200,image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700"},
+{id:5,category:"burger",name:"BBQ Burger",ru:"BBQ бургер",description:"Сиыр еті, BBQ тұздығы және ірімшік",descriptionRu:"Говядина, соус BBQ и сыр",price:2000,image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700"},
+{id:6,category:"burger",name:"Spicy Burger",ru:"Острый бургер",description:"Ащы тұздық, ет котлеті және көкөністер",descriptionRu:"Острый соус, мясная котлета и овощи",price:1800,image:"https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=700"},
+{id:7,category:"burger",name:"Mushroom Burger",ru:"Грибной бургер",description:"Саңырауқұлақ, ірімшік және сиыр еті",descriptionRu:"Грибы, сыр и говядина",price:2100,image:"https://images.deliveryhero.io/image/talabat/MenuItems/burger222jpg639086529930611545.jpeg"},
+{id:8,category:"burger",name:"Fish Burger",ru:"Рыбный бургер",description:"Балық филесі, салат және жеңіл тұздық",descriptionRu:"Рыбное филе, салат и лёгкий соус",price:1700,image:"https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=700"},
+{id:9,category:"burger",name:"Big Burger",ru:"Большой бургер",description:"Үлкен бургер, ет, ірімшік және көкөністер",descriptionRu:"Большой бургер с мясом, сыром и овощами",price:2500,image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
+{id:10,category:"burger",name:"Mini Burger",ru:"Мини бургер",description:"Шағын әрі дәмді классикалық бургер",descriptionRu:"Небольшой классический бургер",price:1200,image:"https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=700"},
+{id:11,category:"combo",name:"Классик комбо",ru:"Классик комбо",description:"Бургер, картоп фри және Coca-Cola",descriptionRu:"Бургер, картофель фри и Coca-Cola",price:2500,image:"https://images.bolt.eu/store/2026/2026-02-24/a000c08b-e06f-44a5-a77f-f5065d578ff5.png"},
+{id:12,category:"combo",name:"Үлкен комбо",ru:"Большое комбо",description:"Үлкен бургер, фри және сусын",descriptionRu:"Большой бургер, фри и напиток",price:3200,image:"https://www.mcdonalds.co.kr/upload/product/pcfile/1742426716721.png"},
+{id:13,category:"combo",name:"Chicken Combo",ru:"Чикен комбо",description:"Chicken Burger, фри және сусын",descriptionRu:"Чикен бургер, фри и напиток",price:2700,image:"https://tb-static.uber.com/prod/image-proc/processed_images/c4e6ba306207ce9da0add596b4ebe580/70aa2a4db7f990373ca9c376323e3dea.jpeg"},
+{id:14,category:"combo",name:"Family Combo",ru:"Семейное комбо",description:"Екі бургер, екі фри және екі сусын",descriptionRu:"Два бургера, две порции фри и два напитка",price:5500,image:"https://www.hungryjacks.com.au/Upload/HJ/Media/Menu/product/Main/HJD0176_Family_Bundle-Updates_Large_APP_800x600px_2.png"},
+{id:15,category:"combo",name:"Mini Combo",ru:"Мини комбо",description:"Mini Burger, фри және сусын",descriptionRu:"Мини бургер, фри и напиток",price:1900,image:"https://images.bolt.eu/store/2026/2026-02-24/a000c08b-e06f-44a5-a77f-f5065d578ff5.png"},
+{id:16,category:"drink",name:"Coca-Cola",ru:"Coca-Cola",description:"Салқын газдалған сусын",descriptionRu:"Холодный газированный напиток",price:500,image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700"},
+{id:17,category:"drink",name:"Fanta",ru:"Fanta",description:"Апельсин дәмі бар сусын",descriptionRu:"Напиток со вкусом апельсина",price:500,image:"https://pictures.grocerapps.com/original/grocerapp-fanta-orange-tin-5e6c9c0a1f47b.png"},
+{id:18,category:"drink",name:"Sprite",ru:"Sprite",description:"Лимон-лайм дәмі бар сусын",descriptionRu:"Напиток со вкусом лимона и лайма",price:500,image:"https://caribbeanbottlerstt.com/quoviz_storage/2024/01/Sprite.png"},
+{id:19,category:"drink",name:"Fuse Tea",ru:"Fuse Tea",description:"Салқын жемісті шай",descriptionRu:"Холодный фруктовый чай",price:600,image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"},
+{id:20,category:"drink",name:"Milkshake",ru:"Молочный коктейль",description:"Тәтті әрі салқын сүт коктейлі",descriptionRu:"Сладкий и холодный молочный коктейль",price:1000,image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"},
+{id:21,category:"extra",name:"Картоп фри",ru:"Картофель фри",description:"Қытырлақ картоп фри",descriptionRu:"Хрустящий картофель фри",price:700,image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"},
+{id:22,category:"extra",name:"Наггетс",ru:"Наггетсы",description:"Қытырлақ тауық наггетстері",descriptionRu:"Хрустящие куриные наггетсы",price:1000,image:"https://images.unsplash.com/photo-1562967916-eb82221dfb92?w=700"},
+{id:23,category:"extra",name:"Chicken Wings",ru:"Куриные крылышки",description:"Дәмді тауық қанаттары",descriptionRu:"Вкусные куриные крылышки",price:1500,image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700"},
+{id:24,category:"extra",name:"Onion Rings",ru:"Луковые кольца",description:"Қытырлақ пияз сақиналары",descriptionRu:"Хрустящие луковые кольца",price:800,image:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=700"},
+{id:25,category:"extra",name:"Mozzarella Sticks",ru:"Палочки моцареллы",description:"Қытырлақ ірімшік таяқшалары",descriptionRu:"Хрустящие сырные палочки",price:1200,image:"https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=700"}
 ];
-
 
 let selectedCategory="all";
 let cart=[];
@@ -372,7 +289,7 @@ const productsContainer=document.getElementById("products");
 const searchInput=document.getElementById("searchInput");
 
 function t(key){return translations[language][key]}
-function money(amount){return amount.toLocaleString("ru-RU")+" ₸"}
+function money(amount){return Number(amount).toLocaleString("ru-RU")+" ₸"}
 function productName(p){return language==="kk"?p.name:p.ru}
 function productDescription(p){return language==="kk"?p.description:p.descriptionRu}
 
@@ -397,6 +314,7 @@ document.getElementById("totalLabel").textContent=t("total");
 document.getElementById("orderTitle").textContent=t("orderTitle");
 document.getElementById("customerName").placeholder=t("name");
 document.getElementById("customerPhone").placeholder=t("phone");
+document.getElementById("deliveryAddress").placeholder=t("addressField");
 document.getElementById("orderSubmit").textContent=t("submit");
 document.getElementById("closeCartButton").textContent=t("close");
 document.getElementById("reviewsTitle").textContent=t("reviews");
@@ -497,39 +415,90 @@ item.quantity+=change;
 if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
 updateCart();
 }
+
 function openCart(){
 document.getElementById("cartModal").style.display="block";
 updateCart();
 }
 function closeCart(){document.getElementById("cartModal").style.display="none"}
 
-document.querySelectorAll(".category").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelector(".category.active").classList.remove("active");
-button.classList.add("active");
-selectedCategory=button.dataset.category;
-renderProducts();
+// Жеткізу түріне қарай мекенжай өрісін көрсету
+document.getElementById("orderType").addEventListener("change",function(){
+const addressInput=document.getElementById("deliveryAddress");
+addressInput.hidden=this.value!=="delivery";
+addressInput.required=this.value==="delivery";
 });
-});
-searchInput.addEventListener("input",renderProducts);
-document.getElementById("searchButton").addEventListener("click",renderProducts);
 
-// ТАПСЫРЫС
-document.getElementById("orderForm").addEventListener("submit",function(event){
+// ТАПСЫРЫСТЫ POSTGRESQL БАЗАСЫНА ЖІБЕРУ
+document.getElementById("orderForm").addEventListener("submit",async function(event){
 event.preventDefault();
-if(!cart.length){alert(t("orderEmpty"));return}
+
+if(!cart.length){
+alert(t("orderEmpty"));
+return;
+}
+
 const customerName=document.getElementById("customerName").value.trim();
 const customerPhone=document.getElementById("customerPhone").value.trim();
 const orderType=document.getElementById("orderType").value;
-if(!customerName||!customerPhone){alert(t("orderError"));return}
-const details=cart.map(item=>productName(item)+" × "+item.quantity+
-" — "+money(item.price*item.quantity)).join("\n");
-const total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
-const typeText=orderType==="pickup"?t("pickup"):t("delivery");
-alert(t("orderSuccess")+"\n\n"+t("name")+": "+customerName+
-"\n"+t("phone")+": "+customerPhone+"\n"+typeText+"\n\n"+
-details+"\n\n"+t("total")+" "+money(total));
-cart=[];updateCart();this.reset();closeCart();
+const address=document.getElementById("deliveryAddress").value.trim();
+
+if(!customerName||!customerPhone){
+alert(t("orderError"));
+return;
+}
+if(orderType==="delivery"&&!address){
+alert(t("addressError"));
+return;
+}
+
+const submitButton=document.getElementById("orderSubmit");
+submitButton.disabled=true;
+submitButton.textContent=language==="kk"?"Жіберілуде...":"Отправка...";
+
+const orderData={
+customer_name:customerName,
+phone:customerPhone,
+delivery_type:orderType,
+address:orderType==="delivery"?address:"",
+items:cart.map(item=>({
+product_id:item.id,
+quantity:item.quantity
+}))
+};
+
+try{
+const response=await fetch(API_URL+"/orders",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(orderData)
+});
+
+const result=await response.json();
+
+if(!response.ok){
+throw new Error(result.detail||t("orderFailed"));
+}
+
+alert(
+t("orderSuccess")+"\n\n"+
+"№ "+result.order_id+"\n"+
+t("total")+" "+money(result.total_price)
+);
+
+cart=[];
+updateCart();
+this.reset();
+document.getElementById("deliveryAddress").hidden=true;
+closeCart();
+
+}catch(error){
+console.error("Order error:",error);
+alert(t("orderFailed")+"\n\n"+error.message);
+}finally{
+submitButton.disabled=false;
+submitButton.textContent=t("submit");
+}
 });
 
 // ПІКІРЛЕР
@@ -537,6 +506,7 @@ function getReviews(){
 try{return JSON.parse(localStorage.getItem("damdiReviews")||"[]")}
 catch(e){return []}
 }
+
 function renderReviews(){
 const list=document.getElementById("reviewsList");
 const reviews=getReviews();list.innerHTML="";
