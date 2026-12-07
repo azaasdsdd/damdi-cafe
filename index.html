@@ -6,1226 +6,356 @@
 <title>Дәмді Cafe</title>
 
 <style>
-* { box-sizing: border-box; }
-
-:root {
-  --bg: #F5F0E8;
-  --text: #39291F;
-  --muted: #806D5E;
-  --card: #fffdf9;
-  --button: #493528;
-  --button-text: white;
-  --border: #d7c9b9;
-  --input: white;
-  --shadow: rgba(57,41,31,.08);
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#F5F0E8;--card:#fffaf3;--text:#39291F;
+ --muted:#927D69;--accent:#80583D;--border:#e6d9c9;
+ --shadow:0 5px 20px rgba(57,41,31,.08)
 }
-
-body.dark {
-  --bg: #211D1A;
-  --text: #F5F0E8;
-  --muted: #C0AD9C;
-  --card: #302923;
-  --button: #8B6A50;
-  --button-text: white;
-  --border: #55483D;
-  --input: #302923;
-  --shadow: rgba(0,0,0,.2);
+body.dark{
+ --bg:#211b17;--card:#302720;--text:#f5eadc;
+ --muted:#c0a992;--accent:#d4a77e;--border:#514236;
+ --shadow:0 5px 20px rgba(0,0,0,.2)
 }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.5;
-  transition: background .2s, color .2s;
-}
-
-.container {
-  width: min(100% - 32px, 1050px);
-  margin: auto;
-}
-
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 9px;
-  padding-top: 15px;
-}
-
-.topbar button {
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 9px 12px;
-  background: var(--card);
-  color: var(--text);
-  font-weight: bold;
-  cursor: pointer;
-}
-
-header {
-  padding: 20px 0 18px;
-  text-align: center;
-}
-
-h1 {
-  margin: 0 0 8px;
-  font-size: clamp(32px, 7vw, 46px);
-}
-
-.subtitle { margin: 0; }
-
-.hero {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 18px;
-  display: block;
-  margin: 14px auto 18px;
-  background: var(--card);
-}
-
-.address {
-  text-align: center;
-  margin: 10px 0 16px;
-}
-
-.center { text-align: center; }
-
-.map-link {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 10px;
-  background: var(--button);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-h2 {
-  font-size: 27px;
-  margin: 30px 0 14px;
-}
-
-.search {
-  display: flex;
-  gap: 9px;
-  margin: 22px 0 16px;
-}
-
-.search input {
-  min-width: 0;
-  flex: 1;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--input);
-  color: var(--text);
-  font-size: 16px;
-}
-
-.search button, .category {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 16px;
-  background: var(--button);
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 22px;
-}
-
-.category {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.category.active {
-  background: var(--button);
-  color: white;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  padding-bottom: 35px;
-}
-
-.card {
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: 0 3px 12px var(--shadow);
-}
-
-.card img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
-  display: block;
-  background: var(--bg);
-}
-
-.card-content { padding: 15px; }
-
-.card h3 {
-  margin: 0 0 6px;
-  font-size: 20px;
-}
-
-.description {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.price {
-  font-size: 19px;
-  font-weight: bold;
-}
-
-.add-cart {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px;
-  border: none;
-  border-radius: 9px;
-  background: var(--button);
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 24px;
-}
-
-.cart-button {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 100;
-  border: none;
-  border-radius: 14px;
-  padding: 15px 20px;
-  background: var(--button);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 4px 14px rgba(0,0,0,.25);
-  cursor: pointer;
-}
-
-.cart-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(0,0,0,.6);
-  padding: 18px;
-  overflow-y: auto;
-}
-
-.cart-box {
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 22px;
-  border-radius: 16px;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.cart-box h2 { margin-top: 0; }
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.cart-item-info { flex: 1; }
-
-.cart-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cart-controls button, .close-cart {
-  border: none;
-  border-radius: 7px;
-  padding: 7px 11px;
-  background: var(--button);
-  color: white;
-  cursor: pointer;
-  font-size: 17px;
-}
-
-.cart-total {
-  margin: 18px 0;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.order-input, .order-select, .review-input, .review-select {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  font-size: 16px;
-  background: var(--input);
-  color: var(--text);
-}
-
-.order-submit, .review-submit {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 9px;
-  background: var(--button);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.close-cart {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px;
-}
-
-.empty-cart {
-  text-align: center;
-  padding: 20px 0;
-}
-
-.reviews-section {
-  margin: 25px 0 45px;
-  padding: 20px;
-  background: var(--card);
-  border-radius: 16px;
-  box-shadow: 0 3px 12px var(--shadow);
-}
-
-.reviews-section h2 { margin-top: 0; }
-
-.review-card {
-  border-bottom: 1px solid var(--border);
-  padding: 13px 0;
-}
-
-.review-card:last-child { border-bottom: 0; }
-
-.review-stars {
-  color: #E5A52E;
-  font-size: 19px;
-}
-
-.review-name {
-  font-weight: bold;
-  margin-bottom: 3px;
-}
-
-.review-text {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-footer {
-  padding: 22px 0 90px;
-  text-align: center;
-  color: var(--muted);
-}
-
-@media (max-width: 480px) {
-  body { font-size: 16px; }
-  .hero { height: 210px; }
-  .search { flex-direction: column; }
-  .search button { width: 100%; }
-
-  .products {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .card img { height: 135px; }
-  .card-content { padding: 11px; }
-  .card h3 { font-size: 17px; }
-  .description { font-size: 13px; }
-  .price { font-size: 17px; }
-
-  .add-cart {
-    font-size: 13px;
-    padding: 10px 5px;
-  }
-
-  .cart-button {
-    right: 12px;
-    bottom: 12px;
-  }
-}
-
-@media (max-width: 340px) {
-  .products { grid-template-columns: 1fr; }
-}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1100px,92%);margin:auto}
+header{padding:18px 0;border-bottom:1px solid var(--border)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:var(--accent)}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn,.cart-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 13px;border-radius:12px;font-weight:600}
+.cart-btn{background:var(--accent);color:white;border:0}
+.hero{padding:25px 0}
+.hero-box{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-img{width:100%;height:260px;object-fit:cover;display:block}
+.hero-content{padding:22px}
+.hero h1{font-size:30px;margin-bottom:9px}
+.hero p{color:var(--muted);line-height:1.5}
+.address{margin-top:13px;font-size:14px}
+.address a{color:var(--accent);font-weight:bold}
+.section-title{font-size:23px;margin:25px 0 15px}
+.search{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);outline:none;margin-bottom:14px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}
+.category{white-space:nowrap;padding:10px 16px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:30px}
+.category.active{background:var(--accent);color:white;border-color:var(--accent)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.product{background:var(--card);border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}
+.product img{width:100%;height:175px;object-fit:cover;display:block;background:#e8dfd4}
+.product-info{padding:13px}
+.product h3{font-size:17px;margin-bottom:7px}
+.product-desc{font-size:13px;color:var(--muted);min-height:32px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.price{font-weight:800;color:var(--accent);font-size:17px}
+.add-btn{background:var(--accent);color:white;border:0;border-radius:10px;padding:9px 13px;font-weight:bold}
+.empty{padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.reviews{margin:35px 0;background:var(--card);padding:20px;border-radius:18px;border:1px solid var(--border)}
+.reviews h2{margin-bottom:15px}
+.review-form{display:grid;gap:10px}
+.review-form input,.review-form textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+.review-form textarea{min-height:85px;resize:vertical}
+.review-form button{padding:12px;background:var(--accent);color:white;border:0;border-radius:10px;font-weight:bold}
+.review-item{border-top:1px solid var(--border);padding:13px 0;margin-top:12px}
+.review-item strong{display:block;margin-bottom:5px}
+.review-item p{color:var(--muted);line-height:1.4}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;overflow:auto;padding:15px}
+.modal.show{display:block}
+.modal-content{background:var(--card);color:var(--text);width:min(550px,100%);margin:30px auto;padding:20px;border-radius:18px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.close{border:0;background:none;color:var(--text);font-size:26px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:12px 0}
+.cart-item-info{flex:1}
+.cart-item small{color:var(--muted)}
+.quantity{display:flex;align-items:center;gap:8px}
+.quantity button{width:28px;height:28px;border:0;border-radius:8px;background:var(--accent);color:white}
+.total{font-size:20px;font-weight:bold;text-align:right;margin:18px 0}
+.order-form{display:grid;gap:10px}
+.order-form input,.order-form select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+.order-form button{padding:14px;background:var(--accent);color:white;border:0;border-radius:10px;font-weight:bold}
+@media(max-width:750px){.products{grid-template-columns:repeat(2,1fr)}.product img{height:145px}.hero-img{height:210px}}
+@media(max-width:430px){.products{gap:10px}.product img{height:125px}.product-info{padding:10px}.product h3{font-size:15px}.price{font-size:15px}.add-btn{padding:8px 10px}.hero h1{font-size:25px}}
 </style>
 </head>
 
 <body>
-
-<main class="container">
-
-<div class="topbar">
-  <button id="languageButton" type="button" onclick="toggleLanguage()">🇷🇺 Русский</button>
-  <button id="themeButton" type="button" onclick="toggleTheme()">🌙</button>
-</div>
-
 <header>
-  <h1>Дәмді Cafe</h1>
-  <p class="subtitle" id="subtitle">Дәмді тағам — жақсы көңіл-күй!</p>
+ <div class="container header-row">
+  <div class="logo">🍔 Дәмді Cafe</div>
+  <div class="header-actions">
+   <button class="small-btn" id="languageBtn" onclick="toggleLanguage()">RU</button>
+   <button class="small-btn" onclick="toggleTheme()">🌙</button>
+   <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+  </div>
+ </div>
 </header>
 
-<img
-  class="hero"
-  src="./photo_5188380868383284298_y.jpg"
-  alt="Дәмді Cafe"
-  onerror="this.style.display='none'"
->
+<main class="container">
+ <section class="hero">
+  <div class="hero-box">
+   <img class="hero-img" src="photo_5188380868383284298_y.jpg" alt="Дәмді Cafe" onerror="this.style.display='none'">
+   <div class="hero-content">
+    <h1 id="heroTitle">Дәмді Cafe — дәмді тағамдар әлемі!</h1>
+    <p id="heroText">Жаңа дайындалған бургерлер, комболар және сусындар. Өзіңізге ұнайтын дәмді таңдаңыз!</p>
+    <div class="address">📍 Астана, Мәңгілік Ел даңғылы, С1<br>
+     <a href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953" target="_blank">2GIS арқылы мекенжайды көру</a>
+    </div>
+   </div>
+  </div>
+ </section>
 
-<p class="address" id="address">
-  📍 Астана қаласы, Мәңгілік Ел даңғылы, С1
-</p>
+ <h2 class="section-title" id="menuTitle">Біздің мәзір</h2>
+ <input class="search" id="searchInput" placeholder="Тағамды іздеу..." oninput="renderProducts()">
 
-<div class="center">
-  <a class="map-link"
-     id="mapLink"
-     href="https://2gis.kz/astana/geo/70030077204675347/71.418153,51.090953"
-     target="_blank"
-     rel="noopener">2GIS арқылы ашу</a>
-</div>
+ <div class="categories">
+  <button class="category active" data-cat="all" onclick="setCategory('all',this)">Барлығы</button>
+  <button class="category" data-cat="burger" onclick="setCategory('burger',this)">Бургерлер</button>
+  <button class="category" data-cat="combo" onclick="setCategory('combo',this)">Комболар</button>
+  <button class="category" data-cat="drink" onclick="setCategory('drink',this)">Сусындар</button>
+  <button class="category" data-cat="extra" onclick="setCategory('extra',this)">Қосымша</button>
+ </div>
 
-<h2 id="menuTitle">Біздің мәзір</h2>
+ <div class="products" id="products"></div>
 
-<div class="search">
-  <input id="searchInput" type="search"
-         placeholder="Тағам атауын іздеу...">
-  <button id="searchButton" type="button">Іздеу</button>
-</div>
-
-<div class="categories" id="categories">
-  <button class="category active" data-category="all">Барлығы</button>
-  <button class="category" data-category="combo">Комбо</button>
-  <button class="category" data-category="burger">Бургерлер</button>
-  <button class="category" data-category="drink">Сусындар</button>
-  <button class="category" data-category="extra">Қосымша</button>
-</div>
-
-<section class="products" id="products"></section>
-
-<section class="reviews-section">
-  <h2 id="reviewsTitle">⭐ Клиенттердің пікірлері</h2>
-  <div id="reviewsList"></div>
-
-  <h3 id="reviewFormTitle">Пікір қалдыру</h3>
-
-  <form id="reviewForm">
-    <input class="review-input" id="reviewName"
-           type="text" maxlength="40"
-           placeholder="Атыңыз" required>
-
-    <select class="review-select" id="reviewRating">
-      <option value="5">⭐⭐⭐⭐⭐ — 5</option>
-      <option value="4">⭐⭐⭐⭐ — 4</option>
-      <option value="3">⭐⭐⭐ — 3</option>
-      <option value="2">⭐⭐ — 2</option>
-      <option value="1">⭐ — 1</option>
-    </select>
-
-    <textarea class="review-input" id="reviewText"
-              rows="3" maxlength="500"
-              placeholder="Пікіріңізді жазыңыз..."
-              required></textarea>
-
-    <button class="review-submit" id="reviewSubmit"
-            type="submit">Пікір жіберу</button>
-  </form>
-</section>
-
-<footer id="footer">© 2026 Дәмді Cafe</footer>
-
+ <section class="reviews">
+  <h2 id="reviewsTitle">⭐ Пікірлер</h2>
+  <div class="review-form">
+   <input id="reviewName" placeholder="Атыңыз">
+   <textarea id="reviewText" placeholder="Пікіріңізді жазыңыз..."></textarea>
+   <button onclick="addReview()" id="reviewBtn">Пікір қалдыру</button>
+  </div>
+  <div id="reviewList"></div>
+ </section>
 </main>
 
-<button class="cart-button" onclick="openCart()">
-  🛒 <span id="cartLabel">Себет</span>
-  (<span id="cartCount">0</span>)
-</button>
+<footer>© 2026 Дәмді Cafe. Барлық құқықтар қорғалған.</footer>
 
-<div class="cart-modal" id="cartModal">
-  <div class="cart-box">
-    <h2 id="cartTitle">🛒 Менің себетім</h2>
-    <div id="cartItems"></div>
-
-    <div class="cart-total">
-      <span id="totalLabel">Барлығы:</span>
-      <span id="cartTotal">0 ₸</span>
-    </div>
-
-    <h3 id="orderTitle">Тапсырыс мәліметтері</h3>
-
-    <form id="orderForm">
-      <input class="order-input" id="customerName"
-             type="text" placeholder="Атыңыз" required>
-
-      <input class="order-input" id="customerPhone"
-             type="tel" placeholder="+7 7XX XXX XX XX"
-             required>
-
-      <select class="order-select" id="orderType">
-        <option value="pickup">Алып кету</option>
-        <option value="delivery">Жеткізу</option>
-      </select>
-
-      <button class="order-submit" id="orderSubmit"
-              type="submit">Тапсырыс беру</button>
-    </form>
-
-    <button class="close-cart" id="closeCartButton"
-            onclick="closeCart()">Жабу</button>
+<div class="modal" id="cartModal">
+ <div class="modal-content">
+  <div class="modal-head">
+   <h2 id="cartTitle">🛒 Себет</h2>
+   <button class="close" onclick="closeCart()">×</button>
   </div>
+  <div id="cartItems"></div>
+  <div class="total"><span id="totalLabel">Барлығы:</span> <span id="cartTotal">0</span> ₸</div>
+  <div class="order-form">
+   <input id="customerName" placeholder="Атыңыз">
+   <input id="customerPhone" placeholder="Телефон нөміріңіз" type="tel">
+   <select id="deliveryType">
+    <option value="Өзі алып кетеді">Өзі алып кетеді</option>
+    <option value="Жеткізу">Жеткізу</option>
+   </select>
+   <button onclick="placeOrder()" id="orderBtn">Тапсырыс беру</button>
+  </div>
+ </div>
 </div>
 
 <script>
-
-// ТІЛ ЖӘНЕ ТАҚЫРЫП
-
-let language = localStorage.getItem("damdiLanguage") || "kk";
-let darkMode = localStorage.getItem("damdiTheme") === "dark";
-
-if (darkMode) document.body.classList.add("dark");
-
-const translations = {
-  kk: {
-    subtitle: "Дәмді тағам — жақсы көңіл-күй!",
-    address: "📍 Астана қаласы, Мәңгілік Ел даңғылы, С1",
-    map: "2GIS арқылы ашу",
-    menu: "Біздің мәзір",
-    search: "Тағам атауын іздеу...",
-    searchButton: "Іздеу",
-    all: "Барлығы",
-    combo: "Комбо",
-    burger: "Бургерлер",
-    drink: "Сусындар",
-    extra: "Қосымша",
-    add: "Себетке қосу +",
-    cart: "Себет",
-    cartTitle: "🛒 Менің себетім",
-    total: "Барлығы:",
-    orderTitle: "Тапсырыс мәліметтері",
-    name: "Атыңыз",
-    phone: "+7 7XX XXX XX XX",
-    pickup: "Алып кету",
-    delivery: "Жеткізу",
-    submit: "Тапсырыс беру",
-    close: "Жабу",
-    empty: "Іздеу бойынша тағам табылмады.",
-    emptyCart: "Себетіңіз әзірше бос.",
-    noReviews: "Әзірге пікір жоқ. Бірінші болып пікір қалдырыңыз!",
-    reviews: "⭐ Клиенттердің пікірлері",
-    reviewTitle: "Пікір қалдыру",
-    reviewName: "Атыңыз",
-    reviewText: "Пікіріңізді жазыңыз...",
-    reviewSubmit: "Пікір жіберу",
-    orderEmpty: "Алдымен себетке тағам қосыңыз!",
-    orderError: "Атыңыз бен телефон нөміріңізді енгізіңіз.",
-    orderSuccess: "ТАПСЫРЫС ҚАБЫЛДАНДЫ!",
-    reviewSuccess: "Пікіріңіз осы құрылғыда сақталды!",
-    languageButton: "🇷🇺 Русский"
-  },
-  ru: {
-    subtitle: "Вкусная еда — хорошее настроение!",
-    address: "📍 г. Астана, проспект Мәңгілік Ел, С1",
-    map: "Открыть в 2GIS",
-    menu: "Наше меню",
-    search: "Поиск блюда...",
-    searchButton: "Найти",
-    all: "Все",
-    combo: "Комбо",
-    burger: "Бургеры",
-    drink: "Напитки",
-    extra: "Дополнительно",
-    add: "Добавить в корзину +",
-    cart: "Корзина",
-    cartTitle: "🛒 Моя корзина",
-    total: "Итого:",
-    orderTitle: "Данные заказа",
-    name: "Ваше имя",
-    phone: "+7 7XX XXX XX XX",
-    pickup: "Самовывоз",
-    delivery: "Доставка",
-    submit: "Оформить заказ",
-    close: "Закрыть",
-    empty: "По вашему запросу ничего не найдено.",
-    emptyCart: "Ваша корзина пока пуста.",
-    noReviews: "Пока нет отзывов. Оставьте первый отзыв!",
-    reviews: "⭐ Отзывы клиентов",
-    reviewTitle: "Оставить отзыв",
-    reviewName: "Ваше имя",
-    reviewText: "Напишите ваш отзыв...",
-    reviewSubmit: "Отправить отзыв",
-    orderEmpty: "Сначала добавьте блюдо в корзину!",
-    orderError: "Введите имя и номер телефона.",
-    orderSuccess: "ЗАКАЗ ПРИНЯТ!",
-    reviewSuccess: "Ваш отзыв сохранён на этом устройстве!",
-    languageButton: "🇰🇿 Қазақша"
-  }
-};
-
-// МӘЗІР
-
 const products = [
-  {
-    id: 1, category: "burger",
-    name: "Чизбургер", ru: "Чизбургер",
-    description: "Сиыр еті, ірімшік, қызанақ және арнайы тұздық",
-    descriptionRu: "Говядина, сыр, помидор и фирменный соус",
-    price: 1500,
-    image: "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/newsroom/menu-items-2023/NR_202302_0004-999_DoubleCheeseburger_2000x2000.png"
-  },
-  {
-    id: 2, category: "burger",
-    name: "Double Burger", ru: "Двойной бургер",
-    description: "Екі сиыр етінен жасалған котлет, ірімшік және тұздық",
-    descriptionRu: "Две говяжьи котлеты, сыр и соус",
-    price: 2000,
-    image: "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/newsroom/menu-items-2023/NR_202302_0004-999_DoubleCheeseburger_2000x2000.png"
-  },
-  {
-    id: 3, category: "burger",
-    name: "Chicken Burger", ru: "Чикен бургер",
-    description: "Қытырлақ тауық еті, салат және арнайы тұздық",
-    descriptionRu: "Хрустящая курица, салат и фирменный соус",
-    price: 1600,
-    image: "https://tb-static.uber.com/prod/image-proc/processed_images/963f91b3dcfdb9c50de21064ec3ce599/30be7d11a3ed6f6183354d1933fbb6c7.jpeg"
-  },
-  {
-    id: 4, category: "burger",
-    name: "Double Cheeseburger", ru: "Двойной чизбургер",
-    description: "Екі котлет, қос ірімшік және көкөністер",
-    descriptionRu: "Две котлеты, двойной сыр и овощи",
-    price: 2200,
-    image: "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/newsroom/menu-items-2023/NR_202302_0004-999_DoubleCheeseburger_2000x2000.png"
-  },
-  {
-    id: 5, category: "burger",
-    name: "BBQ Burger", ru: "BBQ бургер",
-    description: "Сиыр еті, BBQ тұздығы және ірімшік",
-    descriptionRu: "Говядина, соус BBQ и сыр",
-    price: 2000,
-    image: "https://tb-static.uber.com/prod/image-proc/processed_images/963f91b3dcfdb9c50de21064ec3ce599/30be7d11a3ed6f6183354d1933fbb6c7.jpeg"
-  },
-  {
-    id: 6, category: "burger",
-    name: "Spicy Burger", ru: "Острый бургер",
-    description: "Ащы тұздық, ет котлеті және көкөністер",
-    descriptionRu: "Острый соус, мясная котлета и овощи",
-    price: 1800,
-    image: "https://tb-static.uber.com/prod/image-proc/processed_images/963f91b3dcfdb9c50de21064ec3ce599/30be7d11a3ed6f6183354d1933fbb6c7.jpeg"
-  },
-  {
-    id: 7, category: "burger",
-    name: "Mushroom Burger", ru: "Грибной бургер",
-    description: "Саңырауқұлақ, ірімшік және сиыр еті",
-    descriptionRu: "Грибы, сыр и говядина",
-    price: 2100,
-    image: "https://tb-static.uber.com/prod/image-proc/processed_images/963f91b3dcfdb9c50de21064ec3ce599/30be7d11a3ed6f6183354d1933fbb6c7.jpeg"
-  },
-  {
-    id: 8, category: "burger",
-    name: "Fish Burger", ru: "Рыбный бургер",
-    description: "Балық филесі, салат және жеңіл тұздық",
-    descriptionRu: "Рыбное филе, салат и лёгкий соус",
-    price: 1700,
-    image: "https://node-img.qraved.com/image/data/Indonesia/Jakarta/Ciledug/McDonald_s/2016-03-14__9_.png?size=s"
-  },
-  {
-    id: 9, category: "burger",
-    name: "Big Burger", ru: "Большой бургер",
-    description: "Үлкен бургер, ет, ірімшік және көкөністер",
-    descriptionRu: "Большой бургер с мясом, сыром и овощами",
-    price: 2500,
-    image: "https://s7d1.scene7.com/is/image/mcdonalds/Big_Mac-2%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822"
-  },
-  {
-    id: 10, category: "burger",
-    name: "Mini Burger", ru: "Мини бургер",
-    description: "Шағын әрі дәмді классикалық бургер",
-    descriptionRu: "Небольшой классический бургер",
-    price: 1200,
-    image: "https://node-img.qraved.com/image/data/Indonesia/Jakarta/Ciledug/McDonald_s/2016-03-14__9_.png?size=s"
-  },
-
-  {
-    id: 11, category: "combo",
-    name: "Классик комбо", ru: "Классик комбо",
-    description: "Бургер, картоп фри және Coca-Cola",
-    descriptionRu: "Бургер, картофель фри и Coca-Cola",
-    price: 2500,
-    image: "https://images.bolt.eu/store/2026/2026-02-24/4ddf6fbe-c10d-43b5-9e09-145e3ed0f01d.png"
-  },
-  {
-    id: 12, category: "combo",
-    name: "Үлкен комбо", ru: "Большое комбо",
-    description: "Үлкен бургер, фри және сусын",
-    descriptionRu: "Большой бургер, фри и напиток",
-    price: 3200,
-    image: "https://s7d1.scene7.com/is/image/mcdonalds/bundle-for-6-new%3Anutrition-calculator-tile?dpr=off&hei=1575&wid=1575"
-  },
-  {
-    id: 13, category: "combo",
-    name: "Chicken Combo", ru: "Чикен комбо",
-    description: "Chicken Burger, фри және сусын",
-    descriptionRu: "Чикен бургер, фри и напиток",
-    price: 2700,
-    image: "https://www.mcdonalds.ro/sites/default/files/styles/scale_1900/public/paragraph_imgtext_img/2024-06/1536x1120_-_Produs_2%5B1%5D.jpg?itok=4k5uwexG"
-  },
-  {
-    id: 14, category: "combo",
-    name: "Family Combo", ru: "Семейное комбо",
-    description: "Екі бургер, екі фри және екі сусын",
-    descriptionRu: "Два бургера, две порции фри и два напитка",
-    price: 5500,
-    image: "https://s7d1.scene7.com/is/image/mcdonalds/bundle-for-6-new%3Anutrition-calculator-tile?dpr=off&hei=1575&wid=1575"
-  },
-  {
-    id: 15, category: "combo",
-    name: "Mini Combo", ru: "Мини комбо",
-    description: "Mini Burger, фри және сусын",
-    descriptionRu: "Мини бургер, фри и напиток",
-    price: 1900,
-    image: "https://images.bolt.eu/store/2026/2026-02-24/4ddf6fbe-c10d-43b5-9e09-145e3ed0f01d.png"
-  },
-
-  {
-    id: 16, category: "drink",
-    name: "Coca-Cola", ru: "Coca-Cola",
-    description: "Салқын газдалған сусын",
-    descriptionRu: "Холодный газированный напиток",
-    price: 500,
-    image: "https://img.cardapio.menu/storage/media/company_gallery/398498/conversions/contribution_gallery.jpg"
-  },
-  {
-    id: 17, category: "drink",
-    name: "Fanta", ru: "Fanta",
-    description: "Апельсин дәмі бар сусын",
-    descriptionRu: "Напиток со вкусом апельсина",
-    price: 500,
-    image: "https://pictures.grocerapps.com/original/grocerapp-fanta-orange-tin-5e6c9c0a1f47b.png"
-  },
-  {
-    id: 18, category: "drink",
-    name: "Sprite", ru: "Sprite",
-    description: "Лимон-лайм дәмі бар сусын",
-    descriptionRu: "Напиток со вкусом лимона и лайма",
-    price: 500,
-    image: "https://img.cardapio.menu/storage/media/company_gallery/398498/conversions/contribution_gallery.jpg"
-  },
-  {
-    id: 19, category: "drink",
-    name: "Fuse Tea", ru: "Fuse Tea",
-    description: "Салқын жемісті шай",
-    descriptionRu: "Холодный фруктовый чай",
-    price: 600,
-    image: "https://img.cardapio.menu/storage/media/company_gallery/398498/conversions/contribution_gallery.jpg"
-  },
-  {
-    id: 20, category: "drink",
-    name: "Milkshake", ru: "Молочный коктейль",
-    description: "Тәтті әрі салқын сүт коктейлі",
-    descriptionRu: "Сладкий и холодный молочный коктейль",
-    price: 1000,
-    image: "https://tb-static.uber.com/prod/image-proc/processed_images/963f91b3dcfdb9c50de21064ec3ce599/30be7d11a3ed6f6183354d1933fbb6c7.jpeg"
-  },
-
-  {
-    id: 21, category: "extra",
-    name: "Картоп фри", ru: "Картофель фри",
-    description: "Қытырлақ картоп фри",
-    descriptionRu: "Хрустящий картофель фри",
-    price: 700,
-    image: "https://www.mcdonalds.ro/sites/default/files/styles/scale_1900/public/paragraph_imgtext_img/2024-06/1536x1120_-_Produs_2%5B1%5D.jpg?itok=4k5uwexG"
-  },
-  {
-    id: 22, category: "extra",
-    name: "Наггетс", ru: "Наггетсы",
-    description: "Қытырлақ тауық наггетстері",
-    descriptionRu: "Хрустящие куриные наггетсы",
-    price: 1000,
-    image: "https://www.mcdonalds.ro/sites/default/files/styles/scale_1900/public/paragraph_imgtext_img/2024-06/1536x1120_-_Produs_2%5B1%5D.jpg?itok=4k5uwexG"
-  },
-  {
-    id: 23, category: "extra",
-    name: "Chicken Wings", ru: "Куриные крылышки",
-    description: "Дәмді тауық қанаттары",
-    descriptionRu: "Вкусные куриные крылышки",
-    price: 1500,
-    image: "https://www.mcdonalds.ro/sites/default/files/styles/scale_1900/public/paragraph_imgtext_img/2024-06/1536x1120_-_Produs_2%5B1%5D.jpg?itok=4k5uwexG"
-  },
-  {
-    id: 24, category: "extra",
-    name: "Onion Rings", ru: "Луковые кольца",
-    description: "Қытырлақ пияз сақиналары",
-    descriptionRu: "Хрустящие луковые кольца",
-    price: 800,
-    image: "https://www.mcdonalds.com/content/dam/sites/hu/nfl/product/heroes/A-Sharebox-2_Web_832x822.jpg"
-  },
-  {
-    id: 25, category: "extra",
-    name: "Mozzarella Sticks", ru: "Палочки моцареллы",
-    description: "Қытырлақ ірімшік таяқшалары",
-    descriptionRu: "Хрустящие сырные палочки",
-    price: 1200,
-    image: "https://www.mcdonalds.com/content/dam/sites/hu/nfl/product/heroes/A-Sharebox-2_Web_832x822.jpg"
-  }
+ {id:1,name:"Чизбургер",ru:"Чизбургер",price:1500,cat:"burger",desc:"Сиыр еті, ірімшік және көкөністер",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
+ {id:2,name:"Double Burger",ru:"Двойной бургер",price:2000,cat:"burger",desc:"Екі котлет қосылған бургер",image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"},
+ {id:3,name:"Chicken Burger",ru:"Чикен бургер",price:1600,cat:"burger",desc:"Қытырлақ тауық еті",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700"},
+ {id:4,name:"Double Cheeseburger",ru:"Двойной чизбургер",price:2200,cat:"burger",desc:"Екі котлет және екі ірімшік",image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700"},
+ {id:5,name:"BBQ Burger",ru:"BBQ бургер",price:2000,cat:"burger",desc:"Барбекю соусымен",image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"},
+ {id:6,name:"Spicy Burger",ru:"Острый бургер",price:1800,cat:"burger",desc:"Ащы соуспен дайындалған",image:"https://images.unsplash.com/photo-1571091718767-18b5b1457ADD?w=700"},
+ {id:7,name:"Mushroom Burger",ru:"Грибной бургер",price:2100,cat:"burger",desc:"Саңырауқұлақ және ірімшік",image:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=700"},
+ {id:8,name:"Fish Burger",ru:"Рыбный бургер",price:1700,cat:"burger",desc:"Балық филесі қосылған",image:"https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?w=700"},
+ {id:9,name:"Big Burger",ru:"Большой бургер",price:2500,cat:"burger",desc:"Үлкен әрі тойымды бургер",image:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700"},
+ {id:10,name:"Mini Burger",ru:"Мини бургер",price:1200,cat:"burger",desc:"Шағын бургер",image:"https://images.unsplash.com/photo-1568066885518-8f7f4b5c1f8f?w=700"},
+ {id:11,name:"Классик комбо",ru:"Классик комбо",price:2500,cat:"combo",desc:"Бургер, фри және сусын",image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700&sat=-20"},
+ {id:12,name:"Үлкен комбо",ru:"Большое комбо",price:3200,cat:"combo",desc:"Үлкен бургер, фри және сусын",image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&sat=-20"},
+ {id:13,name:"Chicken Combo",ru:"Чикен комбо",price:2700,cat:"combo",desc:"Тауық бургері, фри және сусын",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700&sat=-20"},
+ {id:14,name:"Family Combo",ru:"Семейное комбо",price:5500,cat:"combo",desc:"Бөлісуге арналған үлкен комбо",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"},
+ {id:15,name:"Mini Combo",ru:"Мини комбо",price:1900,cat:"combo",desc:"Шағын бургер, фри және сусын",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"},
+ {id:16,name:"Coca-Cola",ru:"Coca-Cola",price:500,cat:"drink",desc:"Салқын газдалған сусын",image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700"},
+ {id:17,name:"Fanta",ru:"Fanta",price:500,cat:"drink",desc:"Апельсин дәмі",image:"https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=700"},
+ {id:18,name:"Sprite",ru:"Sprite",price:500,cat:"drink",desc:"Лимон-лайм дәмі",image:"https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=700"},
+ {id:19,name:"Fuse Tea",ru:"Fuse Tea",price:600,cat:"drink",desc:"Салқын шай",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"},
+ {id:20,name:"Milkshake",ru:"Милкшейк",price:1000,cat:"drink",desc:"Сүтті коктейль",image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"},
+ {id:21,name:"Картоп фри",ru:"Картофель фри",price:700,cat:"extra",desc:"Қытырлақ картоп",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&sat=20"},
+ {id:22,name:"Наггетс",ru:"Наггетсы",price:1000,cat:"extra",desc:"Тауық наггетстары",image:"https://images.unsplash.com/photo-1562967916-eb82221dfb92?w=700"},
+ {id:23,name:"Chicken Wings",ru:"Куриные крылышки",price:1500,cat:"extra",desc:"Тауық қанаттары",image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700"},
+ {id:24,name:"Onion Rings",ru:"Луковые кольца",price:800,cat:"extra",desc:"Қытырлақ пияз сақиналары",image:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=700"},
+ {id:25,name:"Mozzarella Sticks",ru:"Палочки моцареллы",price:1200,cat:"extra",desc:"Ірімшік таяқшалары",image:"https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=700"}
 ];
 
-let selectedCategory = "all";
-let cart = [];
+let cart = {};
+let currentCategory = "all";
+let language = localStorage.getItem("damdiLanguage") || "kk";
 
-const productsContainer = document.getElementById("products");
-const searchInput = document.getElementById("searchInput");
+const translations = {
+ kk:{
+  menu:"Біздің мәзір",search:"Тағамды іздеу...",all:"Барлығы",burger:"Бургерлер",combo:"Комболар",drink:"Сусындар",extra:"Қосымша",
+  reviews:"⭐ Пікірлер",name:"Атыңыз",review:"Пікіріңізді жазыңыз...",reviewBtn:"Пікір қалдыру",
+  cart:"🛒 Себет",total:"Барлығы:",order:"Тапсырыс беру",empty:"Себет бос",hero:"Дәмді Cafe — дәмді тағамдар әлемі!",
+  heroText:"Жаңа дайындалған бургерлер, комболар және сусындар. Өзіңізге ұнайтын дәмді таңдаңыз!",
+  phone:"Телефон нөміріңіз",pickup:"Өзі алып кетеді",delivery:"Жеткізу",add:"Қосу",noResults:"Ештеңе табылмады"
+ },
+ ru:{
+  menu:"Наше меню",search:"Поиск еды...",all:"Все",burger:"Бургеры",combo:"Комбо",drink:"Напитки",extra:"Дополнительно",
+  reviews:"⭐ Отзывы",name:"Ваше имя",review:"Напишите отзыв...",reviewBtn:"Оставить отзыв",
+  cart:"🛒 Корзина",total:"Итого:",order:"Оформить заказ",empty:"Корзина пуста",hero:"Дәмді Cafe — мир вкусной еды!",
+  heroText:"Свежие бургеры, комбо и напитки. Выберите то, что вам нравится!",
+  phone:"Ваш номер телефона",pickup:"Самовывоз",delivery:"Доставка",add:"Добавить",noResults:"Ничего не найдено"
+ }
+};
 
-function t(key) {
-  return translations[language][key];
+function t(key){return translations[language][key] || key}
+
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.getElementById("languageBtn").textContent=language==="kk"?"RU":"ҚАЗ";
+ document.getElementById("menuTitle").textContent=t("menu");
+ document.getElementById("searchInput").placeholder=t("search");
+ document.getElementById("reviewsTitle").textContent=t("reviews");
+ document.getElementById("reviewName").placeholder=t("name");
+ document.getElementById("reviewText").placeholder=t("review");
+ document.getElementById("reviewBtn").textContent=t("reviewBtn");
+ document.getElementById("cartTitle").textContent=t("cart");
+ document.getElementById("totalLabel").textContent=t("total");
+ document.getElementById("orderBtn").textContent=t("order");
+ document.getElementById("customerName").placeholder=t("name");
+ document.getElementById("customerPhone").placeholder=t("phone");
+ document.getElementById("heroTitle").textContent=t("hero");
+ document.getElementById("heroText").textContent=t("heroText");
+ document.querySelector('[data-cat="all"]').textContent=t("all");
+ document.querySelector('[data-cat="burger"]').textContent=t("burger");
+ document.querySelector('[data-cat="combo"]').textContent=t("combo");
+ document.querySelector('[data-cat="drink"]').textContent=t("drink");
+ document.querySelector('[data-cat="extra"]').textContent=t("extra");
+ document.getElementById("deliveryType").options[0].text=t("pickup");
+ document.getElementById("deliveryType").options[1].text=t("delivery");
+ renderProducts();
+ renderCart();
 }
 
-function money(amount) {
-  return amount.toLocaleString("ru-RU") + " ₸";
+function toggleLanguage(){
+ language=language==="kk"?"ru":"kk";
+ localStorage.setItem("damdiLanguage",language);
+ applyLanguage();
 }
 
-function productName(product) {
-  return language === "kk" ? product.name : product.ru;
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("damdiTheme",document.body.classList.contains("dark")?"dark":"light");
 }
 
-function productDescription(product) {
-  return language === "kk"
-    ? product.description
-    : product.descriptionRu;
+function setCategory(cat,button){
+ currentCategory=cat;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
 }
 
-// ТІЛДІ АУЫСТЫРУ
-
-function toggleLanguage() {
-  language = language === "kk" ? "ru" : "kk";
-  localStorage.setItem("damdiLanguage", language);
-  applyLanguage();
+function renderProducts(){
+ const search=document.getElementById("searchInput").value.toLowerCase();
+ const filtered=products.filter(p=>{
+  const name=(language==="kk"?p.name:p.ru).toLowerCase();
+  return (currentCategory==="all"||p.cat===currentCategory) &&
+   (name.includes(search)||p.desc.toLowerCase().includes(search));
+ });
+ const area=document.getElementById("products");
+ if(!filtered.length){area.innerHTML='<div class="empty">'+t("noResults")+'</div>';return}
+ area.innerHTML=filtered.map(p=>`
+  <article class="product">
+   <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Damdi+Cafe'">
+   <div class="product-info">
+    <h3>${language==="kk"?p.name:p.ru}</h3>
+    <div class="product-desc">${p.desc}</div>
+    <div class="product-bottom">
+     <span class="price">${p.price.toLocaleString("ru-RU")} ₸</span>
+     <button class="add-btn" onclick="addToCart(${p.id})">+ ${t("add")}</button>
+    </div>
+   </div>
+  </article>`).join("");
 }
 
-function applyLanguage() {
-  document.documentElement.lang = language;
-
-  document.getElementById("subtitle").textContent = t("subtitle");
-  document.getElementById("address").textContent = t("address");
-  document.getElementById("mapLink").textContent = t("map");
-  document.getElementById("menuTitle").textContent = t("menu");
-  document.getElementById("searchInput").placeholder = t("search");
-  document.getElementById("searchButton").textContent = t("searchButton");
-
-  document.getElementById("languageButton").textContent =
-    t("languageButton");
-
-  document.getElementById("cartLabel").textContent = t("cart");
-  document.getElementById("cartTitle").textContent = t("cartTitle");
-  document.getElementById("totalLabel").textContent = t("total");
-  document.getElementById("orderTitle").textContent = t("orderTitle");
-  document.getElementById("customerName").placeholder = t("name");
-  document.getElementById("customerPhone").placeholder = t("phone");
-  document.getElementById("orderSubmit").textContent = t("submit");
-  document.getElementById("closeCartButton").textContent = t("close");
-
-  document.getElementById("reviewsTitle").textContent = t("reviews");
-  document.getElementById("reviewFormTitle").textContent = t("reviewTitle");
-  document.getElementById("reviewName").placeholder = t("reviewName");
-  document.getElementById("reviewText").placeholder = t("reviewText");
-  document.getElementById("reviewSubmit").textContent = t("reviewSubmit");
-
-  const orderType = document.getElementById("orderType");
-  orderType.options[0].text = t("pickup");
-  orderType.options[1].text = t("delivery");
-
-  document.querySelectorAll(".category").forEach(button => {
-    button.textContent = t(button.dataset.category);
-  });
-
-  document.getElementById("themeButton").textContent =
-    darkMode ? "☀️" : "🌙";
-
-  renderProducts();
-  updateCart();
-  renderReviews();
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ renderCart();
 }
 
-// ТАҚЫРЫПТЫ АУЫСТЫРУ
-
-function toggleTheme() {
-  darkMode = !darkMode;
-  document.body.classList.toggle("dark", darkMode);
-
-  localStorage.setItem("damdiTheme", darkMode ? "dark" : "light");
-
-  document.getElementById("themeButton").textContent =
-    darkMode ? "☀️" : "🌙";
+function changeQty(id,change){
+ cart[id]=(cart[id]||0)+change;
+ if(cart[id]<=0)delete cart[id];
+ renderCart();
 }
 
-// МӘЗІРДІ ШЫҒАРУ
-
-function renderProducts() {
-  const query = searchInput.value.trim().toLowerCase();
-
-  const filtered = products.filter(product => {
-    const matchesCategory =
-      selectedCategory === "all" ||
-      product.category === selectedCategory;
-
-    const searchable = (
-      product.name + " " +
-      product.ru + " " +
-      product.description + " " +
-      product.descriptionRu
-    ).toLowerCase();
-
-    return matchesCategory && searchable.includes(query);
-  });
-
-  productsContainer.innerHTML = "";
-
-  if (filtered.length === 0) {
-    productsContainer.textContent = t("empty");
-    productsContainer.className = "products";
-    return;
-  }
-
-  productsContainer.className = "products";
-
-  filtered.forEach(product => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = product.image;
-    img.alt = productName(product);
-    img.loading = "lazy";
-
-    img.onerror = function() {
-      this.onerror = null;
-      this.src =
-        "https://placehold.co/700x450/F5F0E8/493528?text=Damdi+Cafe";
-    };
-
-    const content = document.createElement("div");
-    content.className = "card-content";
-
-    const title = document.createElement("h3");
-    title.textContent = productName(product);
-
-    const description = document.createElement("p");
-    description.className = "description";
-    description.textContent = productDescription(product);
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = money(product.price);
-
-    const addButton = document.createElement("button");
-    addButton.className = "add-cart";
-    addButton.textContent = t("add");
-    addButton.onclick = () => addToCart(product.id);
-
-    content.append(title, description, price, addButton);
-    card.append(img, content);
-    productsContainer.append(card);
-  });
+function renderCart(){
+ const entries=Object.entries(cart);
+ const count=entries.reduce((sum,[id,qty])=>sum+qty,0);
+ document.getElementById("cartCount").textContent=count;
+ const area=document.getElementById("cartItems");
+ if(!entries.length){area.innerHTML='<p class="empty">'+t("empty")+'</p>';document.getElementById("cartTotal").textContent="0";return}
+ let total=0;
+ area.innerHTML=entries.map(([id,qty])=>{
+  const p=products.find(x=>x.id===Number(id));
+  total+=p.price*qty;
+  return `<div class="cart-item">
+   <div class="cart-item-info"><strong>${language==="kk"?p.name:p.ru}</strong><br><small>${p.price} ₸</small></div>
+   <div class="quantity">
+    <button onclick="changeQty(${id},-1)">−</button>
+    <span>${qty}</span>
+    <button onclick="changeQty(${id},1)">+</button>
+   </div>
+  </div>`;
+ }).join("");
+ document.getElementById("cartTotal").textContent=total.toLocaleString("ru-RU");
 }
 
-// СЕБЕТКЕ ҚОСУ
+function openCart(){document.getElementById("cartModal").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartModal").classList.remove("show")}
 
-function addToCart(productId) {
-  const product = products.find(p => p.id === productId);
-  const existing = cart.find(p => p.id === productId);
-
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      ...product,
-      quantity: 1
-    });
-  }
-
-  updateCart();
+function placeOrder(){
+ const entries=Object.entries(cart);
+ if(!entries.length){alert(t("empty"));return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const delivery=document.getElementById("deliveryType").value;
+ if(!name||!phone){alert(language==="kk"?"Атыңыз бен телефон нөміріңізді енгізіңіз":"Введите имя и номер телефона");return}
+ let total=0;
+ let orderText="Дәмді Cafe тапсырысы\n";
+ entries.forEach(([id,qty])=>{
+  const p=products.find(x=>x.id===Number(id));
+  total+=p.price*qty;
+  orderText+=`${language==="kk"?p.name:p.ru} × ${qty} = ${p.price*qty} ₸\n`;
+ });
+ orderText+=`\nАты: ${name}\nТелефон: ${phone}\nТапсырыс түрі: ${delivery}\nЖалпы: ${total} ₸`;
+ alert((language==="kk"?"Тапсырысыңыз дайындалды!\n\n":"Ваш заказ сформирован!\n\n")+orderText+"\n\n"+(language==="kk"?"Ескерту: бұл демо-нұсқа. Тапсырыс базаға немесе Telegram-ға жіберілмейді.":"Внимание: это демо-версия. Заказ не отправляется в базу или Telegram."));
+ cart={};
+ renderCart();
+ closeCart();
+ document.getElementById("customerName").value="";
+ document.getElementById("customerPhone").value="";
 }
 
-// СЕБЕТТІ ЖАҢАРТУ
-
-function updateCart() {
-  const count = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
-  document.getElementById("cartCount").textContent = count;
-
-  const cartItems = document.getElementById("cartItems");
-  cartItems.innerHTML = "";
-
-  if (cart.length === 0) {
-    cartItems.textContent = t("emptyCart");
-  }
-
-  cart.forEach(item => {
-    const itemElement = document.createElement("div");
-    itemElement.className = "cart-item";
-
-    const info = document.createElement("div");
-    info.className = "cart-item-info";
-
-    const name = document.createElement("strong");
-    name.textContent = productName(item);
-
-    const price = document.createElement("div");
-    price.textContent = money(item.price * item.quantity);
-
-    info.append(name, price);
-
-    const controls = document.createElement("div");
-    controls.className = "cart-controls";
-
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.onclick = () => changeQuantity(item.id, -1);
-
-    const quantity = document.createElement("span");
-    quantity.textContent = item.quantity;
-
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.onclick = () => changeQuantity(item.id, 1);
-
-    controls.append(minus, quantity, plus);
-    itemElement.append(info, controls);
-    cartItems.append(itemElement);
-  });
-
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-  document.getElementById("cartTotal").textContent = money(total);
+function addReview(){
+ const name=document.getElementById("reviewName").value.trim();
+ const review=document.getElementById("reviewText").value.trim();
+ if(!name||!review){alert(language==="kk"?"Атыңызды және пікіріңізді жазыңыз":"Введите имя и отзыв");return}
+ const reviews=JSON.parse(localStorage.getItem("damdiReviews")||"[]");
+ reviews.unshift({name,review});
+ localStorage.setItem("damdiReviews",JSON.stringify(reviews));
+ document.getElementById("reviewName").value="";
+ document.getElementById("reviewText").value="";
+ renderReviews();
 }
 
-function changeQuantity(productId, change) {
-  const item = cart.find(p => p.id === productId);
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(p => p.id !== productId);
-  }
-
-  updateCart();
+function renderReviews(){
+ const reviews=JSON.parse(localStorage.getItem("damdiReviews")||"[]");
+ document.getElementById("reviewList").innerHTML=reviews.map(r=>`
+  <div class="review-item"><strong>${escapeHTML(r.name)}</strong><p>${escapeHTML(r.review)}</p></div>
+ `).join("");
 }
 
-function openCart() {
-  document.getElementById("cartModal").style.display = "block";
-  updateCart();
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function closeCart() {
-  document.getElementById("cartModal").style.display = "none";
-}
-
-// КАТЕГОРИЯЛАР
-
-document.querySelectorAll(".category").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelector(".category.active")
-      .classList.remove("active");
-
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-
-    renderProducts();
-  });
-});
-
-// ІЗДЕУ
-
-searchInput.addEventListener("input", renderProducts);
-
-document.getElementById("searchButton")
-  .addEventListener("click", renderProducts);
-
-// ТАПСЫРЫС БЕРУ
-
-document.getElementById("orderForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (cart.length === 0) {
-      alert(t("orderEmpty"));
-      return;
-    }
-
-    const customerName =
-      document.getElementById("customerName").value.trim();
-
-    const customerPhone =
-      document.getElementById("customerPhone").value.trim();
-
-    const orderType =
-      document.getElementById("orderType").value;
-
-    if (!customerName || !customerPhone) {
-      alert(t("orderError"));
-      return;
-    }
-
-    const orderDetails = cart.map(item =>
-      productName(item) + " × " + item.quantity +
-      " — " + money(item.price * item.quantity)
-    ).join("\n");
-
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
-
-    const orderTypeText =
-      orderType === "pickup" ? t("pickup") : t("delivery");
-
-    alert(
-      t("orderSuccess") + "\n\n" +
-      t("name") + ": " + customerName + "\n" +
-      t("phone") + ": " + customerPhone + "\n" +
-      orderTypeText + "\n\n" +
-      orderDetails + "\n\n" +
-      t("total") + " " + money(total)
-    );
-
-    cart = [];
-    updateCart();
-    document.getElementById("orderForm").reset();
-    closeCart();
-  });
-
-// ПІКІРЛЕРДІ САҚТАУ ЖӘНЕ КӨРСЕТУ
-
-function getReviews() {
-  try {
-    return JSON.parse(localStorage.getItem("damdiReviews") || "[]");
-  } catch (error) {
-    return [];
-  }
-}
-
-function renderReviews() {
-  const list = document.getElementById("reviewsList");
-  const reviews = getReviews();
-
-  list.innerHTML = "";
-
-  if (reviews.length === 0) {
-    list.textContent = t("noReviews");
-    return;
-  }
-
-  reviews.slice().reverse().forEach(review => {
-    const card = document.createElement("div");
-    card.className = "review-card";
-
-    const name = document.createElement("div");
-    name.className = "review-name";
-    name.textContent = review.name;
-
-    const stars = document.createElement("div");
-    stars.className = "review-stars";
-    stars.textContent = "★".repeat(review.rating) +
-      "☆".repeat(5 - review.rating);
-
-    const comment = document.createElement("div");
-    comment.className = "review-text";
-    comment.textContent = review.text;
-
-    card.append(name, stars, comment);
-    list.append(card);
-  });
-}
-
-document.getElementById("reviewForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("reviewName")
-      .value.trim();
-
-    const rating = Number(
-      document.getElementById("reviewRating").value
-    );
-
-    const comment = document.getElementById("reviewText")
-      .value.trim();
-
-    if (!name || !comment) return;
-
-    const reviews = getReviews();
-
-    reviews.push({
-      name: name,
-      rating: rating,
-      text: comment
-    });
-
-    try {
-      localStorage.setItem("damdiReviews", JSON.stringify(reviews));
-    } catch (error) {
-      alert("Пікірді сақтау мүмкін болмады.");
-      return;
-    }
-
-    this.reset();
-    renderReviews();
-    alert(t("reviewSuccess"));
-  });
-
-// БАСТАПҚЫ ЖҮКТЕУ
-
+if(localStorage.getItem("damdiTheme")==="dark")document.body.classList.add("dark");
 applyLanguage();
-updateCart();
-renderProducts();
 renderReviews();
-
 </script>
-
 </body>
 </html>
-
